@@ -40,6 +40,7 @@ Sitio web de nniklab: una sola página con las secciones definidas en `estructur
 | **v1.9** | 2026-12-28 | Celular: portada nueva con fondo #121416 completo (título, texto sin marco, animación al centro y botones abajo); "Agenda una reunión" con calendario y flecha, "Ver servicios" con rayo; sin botón de pausa a la vista: la animación se pausa y se reactiva al tocarla; menú de tres líneas; las cinco secciones del medio con la misma altura (768 px). Enlace compartido (WhatsApp, LinkedIn): imagen nueva con el tablero de la animación, direcciones completas en `og:image` y `og:url`, y descripción nueva. El diseño de computador no cambia. |
 | **v1.10** | 2026-12-28 | Cierre: botón "Escríbenos por WhatsApp" junto a "Agenda una reunión por correo" (debajo en celular); abre un chat con el +593 99 578 4113 y un mensaje ya escrito. Usa un ícono de chat genérico, no el logo de WhatsApp. |
 | **v1.10.1** | 2026-12-28 | "Datos, automatización e IA" (antes "o IA") en la portada, en la descripción y en la imagen del enlace compartido, igual que en "Servicios". |
+| **v1.11** | 2026-12-28 | Servicios con textos que dicen lo que recibe el cliente (una frase y una lista por tarjeta) y el título antes de la animación; en celular, pestañas Datos / Automatización / IA debajo de la tarjeta, sin avance automático y con la sección ajustada al alto de la pantalla (`100svh`, máximo 768 px). Botones "Agenda una reunión", "Ver servicios" y "Escríbenos por WhatsApp" con un cuadro de flecha que se expande al pasar el mouse o al tocar. Los otros carruseles tienen botón de pausa y dejan de avanzar solos cuando la persona elige. Google: título y descripción nuevos, `canonical`, datos del negocio y `sitemap.xml`. Además: correo y teléfono con zona de toque de 44 px, portada de computador alineada con el resto, "Un pedido, de principio a fin" en una línea desde 1181 px, el menú se cierra con Escape y los estilos llevan `?v=` para que cada versión se vea al instante. |
 
 Cada versión nueva se anota aquí y se marca con una etiqueta de git (por ejemplo `web-v1.0`).
 
@@ -47,7 +48,7 @@ Cada versión nueva se anota aquí y se marca con una etiqueta de git (por ejemp
 
 - **En línea:** https://nniklab.github.io/nniklab_projects/ (GitHub Pages, desde el 2026-10-17).
 - **Cómo se publica:** `.github/workflows/publicar-web.yml` publica la carpeta `sitio/` cada vez que un push a `main` cambia algo dentro de ella. También se puede lanzar a mano desde la pestaña Actions → "Publicar sitio web".
-- **Dominio propio:** pendiente; se configura en Settings → Pages. Al tenerlo, cambiar la dirección en `og:image` y `og:url` y añadir `canonical` en `index.html`.
+- **Dominio propio:** pendiente; se configura en Settings → Pages. Al tenerlo, cambiar la dirección en `canonical`, `og:image`, `og:url` y los datos del negocio (JSON-LD) de `index.html`, y en `sitemap.xml`.
 
 ## Historial
 

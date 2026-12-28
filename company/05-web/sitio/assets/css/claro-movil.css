@@ -18,15 +18,10 @@
   main .pv-pausa:focus-visible { outline: 2px solid #c6f432 !important; outline-offset: -6px; }
   .pv-botones { order: 4; gap: 10px; }
   /* Botones: ícono y texto a la izquierda, flecha a la derecha */
-  .pv-btn { min-height: 56px; padding: 0 16px 0 22px; justify-content: flex-start; gap: 12px; font-size: 17px; }
-  .pv-btn-1 { padding-right: 9px; }
-  .pv-flecha { width: 38px; height: 38px; margin-left: auto; display: flex !important; align-items: center; justify-content: center; border-radius: 6px; background: #121416; color: #c6f432; transition: transform .15s ease; }
-  .pv-btn-1:active .pv-flecha { transform: translateX(3px); }
+  .pv-btn { min-height: 56px; gap: 12px; font-size: 17px; }
   .pv-rayo { color: #c6f432; }
-  .pv-chevron { margin-left: auto; color: #c9ced6; }
   .pv-ico { display: block; flex: 0 0 auto; }
   .pv-btn-2 { min-height: 50px; background: #1e2022; border-color: #36393d; color: #f4f4f2; font-weight: 600; }
-  .nk-btn-secundario.pv-btn-2:hover { border-color: #c6f432 !important; color: #c6f432 !important; }
 
   /* 2. Secciones en claro. Lo que va dentro de una tarjeta conserva sus colores para fondo oscuro */
   #que-puedes-lograr, #servicios, #equipo { background: #f4f4f2 !important; }
@@ -77,7 +72,7 @@
   .nk-cierre-flujos { opacity: .7; -webkit-mask-image: linear-gradient(to right, #000, transparent 16%, transparent 84%, #000); mask-image: linear-gradient(to right, #000, transparent 16%, transparent 84%, #000); }
   #contacto .nk-cierre-contenido { gap: 28px !important; }
   #contacto .nk-cierre-contenido > p { font-family: 'Space Grotesk', Arial, sans-serif; font-weight: 500; font-size: clamp(21px, 6vw, 26px) !important; line-height: 1.3; letter-spacing: -.01em; color: #f4f4f2 !important; text-wrap: balance; }
-  #contacto .nk-btn-primario { animation: none; box-shadow: none; width: 100%; max-width: 420px; justify-content: center; padding: 0 12px !important; font-size: clamp(16px, 4.6vw, 18px) !important; white-space: nowrap; }
+  #contacto .nk-btn-primario { animation: none; box-shadow: none; }
 }
 @media (max-width: 599px) {
   .pv-botones { flex-direction: column; }
@@ -93,7 +88,7 @@
   .nk-menu-btn[aria-expanded="true"]::after { opacity: 0; }
   .nk-menu-btn[aria-expanded="true"] span:first-child { transform: translateY(6px) rotate(45deg); }
   .nk-menu-btn[aria-expanded="true"] span:last-child { transform: translateY(-6px) rotate(-45deg); }
-  .nk-nav-cta { visibility: hidden; opacity: 0; transition: opacity .2s ease, visibility .2s, background-color .2s ease; }
+  .nk-nav-cta { visibility: hidden; opacity: 0; transition: opacity .2s ease, visibility .2s, background-color .2s ease, transform .16s cubic-bezier(.23, 1, .32, 1); }
   .nk-nav-cta.nk-cta-visible { visibility: visible; opacity: 1; }
 
   /* Todos los botones con las mismas esquinas de las tarjetas (8 px) */
@@ -145,16 +140,6 @@
   .par-sol h3 { font-size: 18px; }
   .par-sol p { font-size: 14.5px; line-height: 1.4; margin-top: 2px; }
 
-  /* Lo que hacemos: escena, lista y nota más compactas */
-  #servicios > div > div:first-child { gap: 12px !important; }
-  #servicios > div > div:first-child > p { font-size: 15px !important; line-height: 1.4; }
-  .nk-svc-escena { height: 86px; padding: 9px 12px; }
-  .nk-svc-barras { height: 34px; }
-  #servicios .nk-carrusel-riel > article { padding: 16px 16px 14px !important; gap: 8px !important; }
-  #servicios .nk-carrusel-riel ul { font-size: 14px !important; line-height: 1.4; }
-  #servicios .nk-carrusel-riel .nk-svc-nota { padding: 6px 10px !important; line-height: 1.38; }
-  #servicios .nk-carrusel-riel .nk-svc-logro { padding-top: 10px !important; line-height: 1.4; }
-
   /* Cómo trabajamos: menos aire entre número, título y entregable */
   #como-trabajamos > div > div:first-child { gap: 12px !important; }
   #tecnologias { gap: 20px !important; }
@@ -165,3 +150,29 @@
   .eq { flex: 1 1 auto; display: flex; flex-direction: column; }
   .eq-foto { flex: 1 1 auto; aspect-ratio: auto; min-height: 300px; }
 }
+
+/* Lo que hacemos en celular: pestañas debajo de la tarjeta y sección ajustada a la pantalla.
+   --alto: pantalla visible · --k: espacio extra a partir de 664px de alto; agranda título, aire y animación */
+@media (max-width: 760px) {
+  #servicios { --alto: 100vh; --sec: clamp(480px, calc(var(--alto) - 68px), 768px); --k: clamp(0px, calc(var(--alto) - 664px), 150px); --esc: clamp(76px, calc(var(--alto) - 548px), 150px); scroll-margin-top: 68px; }
+  @supports (height: 100svh) { #servicios { --alto: 100svh; } }
+  #servicios > div { padding-top: calc(16px + var(--k) * .2) !important; padding-bottom: calc(var(--k) * .12) !important; gap: calc(10px + var(--k) * .07) !important; }
+  #servicios > div > div:first-child, #servicios > div > div:first-child > div { gap: calc(6px + var(--k) * .05) !important; }
+  #servicios .nk-etiqueta { font-size: calc(14px + var(--k) * .027) !important; line-height: 1.3; }
+  #servicios h2 { font-size: calc(24px + var(--k) * .053) !important; letter-spacing: -1px !important; }
+  #servicios .nk-carrusel-riel { padding-bottom: 4px !important; }
+  #servicios .nk-carrusel-riel > article { flex-basis: 100%; padding: 12px 14px 10px !important; gap: calc(8px + var(--k) * .02) !important; }
+  #servicios .nk-carrusel-riel h3 { font-size: 21px !important; line-height: 1.15 !important; }
+  #servicios .nk-svc-escena { height: var(--esc); padding: 10px 12px; }
+  #servicios .nk-svc-barras { height: calc(var(--esc) - 54px); }
+  #servicios .nk-svc-texto { gap: calc(8px + var(--k) * .04); }
+  #servicios .nk-carrusel-riel ul { gap: calc(5px + var(--k) * .03) !important; font-size: 14px !important; line-height: 1.35; }
+  #servicios .nk-carrusel-riel .nk-svc-logro { padding-top: 7px !important; font-size: 14px !important; line-height: 1.35; }
+
+  .nk-fichas { position: sticky; bottom: 0; z-index: 3; display: flex; gap: 6px; margin: 0 -24px; padding: 10px 24px 12px; background: #f4f4f2; }
+  .nk-ficha { flex: 1 1 auto; min-height: 44px; padding: 0 4px; border: 1px solid #b9bdb4; border-radius: 8px; background: transparent; color: #374151; font: 500 14px Inter, Arial, sans-serif; letter-spacing: -.01em; white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background-color .2s ease, color .2s ease, border-color .2s ease, transform .16s cubic-bezier(.23, 1, .32, 1); }
+  .nk-ficha[aria-current="true"] { background: #111418; border-color: #111418; color: #c6f432; font-weight: 600; }
+  .nk-ficha:active { transform: scale(.97); }
+  .nk-ficha:focus-visible { outline: 2px solid #111418; outline-offset: 2px; }
+}
+@media (min-width: 376px) and (max-width: 760px) { #servicios .nk-carrusel-riel ul { font-size: 15px !important; } }

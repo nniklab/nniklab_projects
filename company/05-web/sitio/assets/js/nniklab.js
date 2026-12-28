@@ -11,6 +11,11 @@
       boton.setAttribute('aria-expanded', abierto ? 'true' : 'false');
       boton.setAttribute('aria-label', abierto ? 'Cerrar menú' : 'Abrir menú');
     });
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape' || !menu.classList.contains('nk-abierto')) return;
+      boton.click();
+      boton.focus();
+    });
     menu.addEventListener('click', function (e) {
       if (e.target.closest('a')) {
         menu.classList.remove('nk-abierto');
@@ -19,6 +24,16 @@
       }
     });
   }
+
+  // Botones con flecha: un toque corto en celular deja ver el efecto completo
+  Array.prototype.forEach.call(document.querySelectorAll('.nk-exp'), function (b) {
+    var fin = null;
+    function quitar() { clearTimeout(fin); fin = setTimeout(function () { b.classList.remove('nk-tocado'); }, 350); }
+    b.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse') { clearTimeout(fin); b.classList.add('nk-tocado'); } });
+    b.addEventListener('pointerup', quitar);
+    b.addEventListener('pointercancel', quitar);
+    b.addEventListener('pointerleave', quitar);
+  });
 
   // Halo lima que sigue el mouse en la portada
   var reduceMovimiento = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -45,11 +60,23 @@
     var DURACION = parseInt(caja.getAttribute('data-duracion'), 10) || 5000;
     var riel = caja.querySelector('.nk-carrusel-riel');
     var tarjetas = Array.prototype.slice.call(riel.children);
-    var puntos = Array.prototype.slice.call(caja.querySelectorAll('.nk-carrusel-punto'));
+    var puntos = Array.prototype.slice.call(caja.querySelectorAll('.nk-carrusel-punto, .nk-ficha'));
     var ant = caja.querySelector('.nk-carrusel-ant'), sig = caja.querySelector('.nk-carrusel-sig');
     var celular = window.matchMedia('(max-width: 760px)');
     var quieto = window.matchMedia('(prefers-reduced-motion: reduce)');
-    var actual = 0, reloj = null, asentar = null, visible = false, tocando = false;
+    var actual = 0, reloj = null, asentar = null, visible = false, tocando = false, detenido = false;
+    // Botón de pausa: detiene el avance solo; también se detiene cuando la persona elige una tarjeta
+    var pausa = document.createElement('button');
+    pausa.type = 'button'; pausa.className = 'nk-carrusel-flecha nk-carrusel-pausar';
+    pausa.innerHTML = '<svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path></path></svg>';
+    if (sig && !quieto.matches) sig.parentNode.insertBefore(pausa, sig);
+    function detener(si) {
+      detenido = si;
+      pausa.setAttribute('aria-label', caja.getAttribute('aria-label') + (si ? ': avanzar solo' : ': pausar el avance'));
+      pausa.querySelector('path').setAttribute('d', si ? 'M4 2l9 6-9 6z' : 'M4 2.5h2.6v11H4zM9.4 2.5H12v11H9.4z');
+    }
+    // Con pestañas (Servicios) no avanza solo: la persona elige
+    detener(!!caja.querySelector('.nk-fichas'));
     if (quieto.matches) caja.classList.add('nk-carrusel-quieto');
     function relleno() { return parseFloat(getComputedStyle(riel).paddingLeft) || 0; }
     function marcar(i) {
@@ -61,7 +88,7 @@
       void caja.offsetWidth; // reinicia la barra de tiempo
       if (puntos[i]) puntos[i].classList.add('nk-activo');
     }
-    function puede() { return celular.matches && visible && !tocando && !quieto.matches && !document.hidden; }
+    function puede() { return celular.matches && visible && !tocando && !detenido && !quieto.matches && !document.hidden; }
     function programar() {
       clearTimeout(reloj);
       caja.classList.toggle('nk-carrusel-pausa', !puede());
@@ -77,20 +104,22 @@
       asentar = setTimeout(function () {
         var izq = riel.getBoundingClientRect().left + relleno(), mejor = 0, dist = Infinity;
         tarjetas.forEach(function (t, j) { var d = Math.abs(t.getBoundingClientRect().left - izq); if (d < dist) { dist = d; mejor = j; } });
-        if (mejor !== actual) marcar(mejor);
+        if (mejor !== actual) { detener(true); marcar(mejor); }
         programar();
       }, 140);
     }
     function tocar() { tocando = true; programar(); }
     function soltar() { if (tocando) { tocando = false; programar(); } }
-    function anterior() { ir((actual - 1 + tarjetas.length) % tarjetas.length); }
-    function siguiente() { ir((actual + 1) % tarjetas.length); }
-    var clics = puntos.map(function (p, j) { var f = function () { ir(j); }; p.addEventListener('click', f); return f; });
+    function anterior() { detener(true); ir((actual - 1 + tarjetas.length) % tarjetas.length); }
+    function siguiente() { detener(true); ir((actual + 1) % tarjetas.length); }
+    var clics = puntos.map(function (p, j) { var f = function () { detener(true); ir(j); }; p.addEventListener('click', f); return f; });
     riel.addEventListener('scroll', alDesplazar, { passive: true });
     riel.addEventListener('pointerdown', tocar);
     riel.addEventListener('touchstart', tocar, { passive: true });
     window.addEventListener('pointerup', soltar);
     window.addEventListener('touchend', soltar);
+    function alternar() { detener(!detenido); programar(); }
+    pausa.addEventListener('click', alternar);
     if (ant) ant.addEventListener('click', anterior);
     if (sig) sig.addEventListener('click', siguiente);
     document.addEventListener('visibilitychange', programar);
@@ -103,6 +132,7 @@
     marcar(0); programar();
     return function () {
       clearTimeout(reloj); clearTimeout(asentar);
+      pausa.remove();
       puntos.forEach(function (p, j) { p.removeEventListener('click', clics[j]); });
       riel.removeEventListener('scroll', alDesplazar);
       riel.removeEventListener('pointerdown', tocar);
