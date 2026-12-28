@@ -7,6 +7,7 @@
 .pv-btn { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-height: 52px; text-decoration: none; font-size: 16px; white-space: nowrap; }
 .pv-btn-1 { background: #c6f432; color: #111418; font-weight: 600; }
 .pv-btn-2 { border: 1px solid #6b7280; color: #f4f4f2; font-weight: 500; }
+.pv-ico { display: none; } /* solo en celular (claro-movil.css) */
 .pv { display: block; width: 100%; height: 100%; object-fit: cover; }
 .pv-pausa:not([hidden]) { position: absolute; z-index: 2; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 1px solid #6b7280; border-radius: 0; background: #111418; color: #f4f4f2; cursor: pointer; }
 

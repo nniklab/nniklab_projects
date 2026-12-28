@@ -8,6 +8,7 @@
   var pausado = quieto.matches || !!red.saveData, visible = true;
   var trazo = b.querySelector('path');
   function rotulo() {
+    b.classList.toggle('pv-quieta', pausado); // en celular, muestra el ícono de reproducir solo en pausa
     b.setAttribute('aria-label', pausado ? 'Reproducir animación' : 'Pausar animación');
     trazo.setAttribute('d', pausado ? 'M3 1l11 7-11 7z' : 'M3 2h3.5v12H3zM9.5 2H13v12H9.5z');
   }

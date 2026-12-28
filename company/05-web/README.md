@@ -12,6 +12,7 @@ Sitio web de nniklab: una sola página con las secciones definidas en `estructur
 ## Diseño (Claude Design)
 
 - **Propuesta v1 (2026-10-17):** lienzo "nniklab · Sitio web" en Claude Design, con la página completa en escritorio (1440 px) y en celular (390 px), hecha con el design system "nniklab". Enlace: https://claude.ai/artifact/9wNc6RJRdcEi75acDfVkff (privado: solo lo abre la cuenta de Juan, salvo que se comparta desde el menú Compartir del lienzo).
+- **Imagen para compartir (v1.9):** lienzo "Imagen para compartir la web de nniklab", opción B. Enlace: https://claude.ai/artifact/QrwjhHrYSnZEVGP9peEMvw (privado).
 - Desde la v1.1 cada ajuste se aplica a la vez en el código de `sitio/` y en el lienzo de Claude Design, para revisarlo ahí antes de publicar.
 - El diseño vive en Claude, no en este repositorio. Cuando se apruebe, se construye el sitio en código en esta carpeta, con las animaciones completas.
 
@@ -36,6 +37,7 @@ Sitio web de nniklab: una sola página con las secciones definidas en `estructur
 | **v1.7** | 2026-10-24 | Portada (escritorio): las líneas del fondo ya no cruzan el texto; entran por arriba y por abajo, bajan por el espacio entre columnas y llegan a cada sistema del panel. El panel pasa de tres escenas (repetían "Lo que hacemos") a una escena integradora: "Tus sistemas, conectados en un solo flujo." (Excel, ERP, CRM y correo → núcleo "ni" con automatización + agentes IA → tablero), con barra DATOS → AUTOMATIZACIÓN + IA → DECISIONES y un ciclo de 6 s. El halo queda detrás del panel en cualquier ancho y se acerca al mouse solo un 40 %. Se probó y descartó una laptop con la animación en pantalla. Celular: espacio entre secciones a la mitad (64 → 32 px; cierre 80 → 40; portada 24/28) y sin el ejemplo "Un pedido, de principio a fin"; la página pasa de 7672 a 6234 px. "Conoce a nuestro equipo": sin título, párrafo ni las tres áreas; un solo resumen: "+10 años liderando proyectos de software, datos y automatización: del diagnóstico a la solución funcionando." |
 | **v1.8** | 2026-12-28 | Portada con la animación "Del caos a la decisión" (documentos sueltos → Datos → Automatización → IA), un video para computador y otro para celular, y texto que presenta las soluciones por separado; tarjetas problema + solución en "Qué puedes lograr"; "Conoce a nuestro equipo" sin el recuadro "[FOTO DE JUAN]". Solo en celular (hasta 860 px): portada oscura, fondo claro desde los botones y cierre oscuro; tarjetas en grafito; todos los botones con esquinas de 8 px; un solo "Agenda una reunión" a la vista; flechas y barras de avance nuevas en los carruseles; tarjeta de equipo con espacio para la foto; cierre sin el título "¿Hablamos de tus datos?". |
 | **v1.8.1** | 2026-12-28 | En celular, el botón "Ver servicios" de la portada pasa de blanco a grafito para que resalte sobre el fondo claro. |
+| **v1.9** | 2026-12-28 | Celular: portada nueva con fondo #121416 completo (título, texto sin marco, animación al centro y botones abajo); "Agenda una reunión" con calendario y flecha, "Ver servicios" con rayo; sin botón de pausa a la vista: la animación se pausa y se reactiva al tocarla; menú de tres líneas; las cinco secciones del medio con la misma altura (768 px). Enlace compartido (WhatsApp, LinkedIn): imagen nueva con el tablero de la animación, direcciones completas en `og:image` y `og:url`, y descripción nueva. El diseño de computador no cambia. |
 
 Cada versión nueva se anota aquí y se marca con una etiqueta de git (por ejemplo `web-v1.0`).
 
@@ -43,7 +45,7 @@ Cada versión nueva se anota aquí y se marca con una etiqueta de git (por ejemp
 
 - **En línea:** https://nniklab.github.io/nniklab_projects/ (GitHub Pages, desde el 2026-10-17).
 - **Cómo se publica:** `.github/workflows/publicar-web.yml` publica la carpeta `sitio/` cada vez que un push a `main` cambia algo dentro de ella. También se puede lanzar a mano desde la pestaña Actions → "Publicar sitio web".
-- **Dominio propio:** pendiente; se configura en Settings → Pages. Al tenerlo, poner la URL completa en `og:image`, `og:url` y `canonical` de `index.html`.
+- **Dominio propio:** pendiente; se configura en Settings → Pages. Al tenerlo, cambiar la dirección en `og:image` y `og:url` y añadir `canonical` en `index.html`.
 
 ## Historial
 

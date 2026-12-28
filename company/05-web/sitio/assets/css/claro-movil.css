@@ -1,22 +1,32 @@
-/* Celular en claro: la portada queda oscura hasta los botones; desde ahí la página usa el hueso de la marca y vuelve a oscuro en el cierre */
+/* Celular en claro: la portada es oscura completa; desde "Qué puedes lograr" la página usa el hueso de la marca y vuelve a oscuro en el cierre */
 @media (max-width: 860px) {
   header + main { background: #f4f4f2; }
 
-  /* 1. Paso de oscuro a claro : el panel oscuro termina en esquinas redondeadas y debajo asoma el claro */
-  .pv-zona { border-bottom: 0; }
-  .pv-contenido { padding-bottom: 0; }
-  .pv-caja { --alto: clamp(150px, calc(74vh - 262px), 77.78vw); }
-  @supports (height: 100svh) { .pv-caja { --alto: clamp(150px, calc(74svh - 262px), 77.78vw); } }
-  /* Texto secundario en un marco: beneficio destacado y, debajo, cómo empezar */
-  .pv-frase { padding: clamp(10px, 1.9vh, 16px) 16px; background: #1a1d22; border: 1px solid #3a4049; border-radius: 8px; }
-  .pv-frase b { font-weight: 500; color: #c6f432; }
-  .pv-frase span { display: block; text-wrap: balance; }
-  .pv-frase span:first-child { font: 500 clamp(15.5px, min(2.7vh, 4.9vw), 21px)/1.25 'Space Grotesk', Arial, sans-serif; letter-spacing: -.01em; color: #f4f4f2; }
-  .pv-frase span:last-child { margin-top: clamp(4px, .9vh, 8px); font-size: clamp(14px, 2.1vh, 16px); line-height: 1.4; color: #b4bac4; }
-  .pv-botones { position: relative; margin: 0 -24px; padding: 32px 24px 20px; background: #f4f4f2; }
-  .pv-botones::before { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 15px; background: #111418; border-radius: 0 0 8px 8px; box-shadow: 0 10px 18px -8px rgba(17, 20, 24, .38); }
-  .pv-btn-2 { background: #111418; border-color: #111418; color: #f4f4f2; font-weight: 600; }
-  .nk-btn-secundario.pv-btn-2:hover { border-color: #111418 !important; color: #c6f432 !important; }
+  /* 1. Portada: título y texto arriba, animación centrada en el espacio libre y botones abajo, todo sobre el mismo fondo */
+  .pv-zona { border-bottom: 0; background: #121416; }
+  .pv-contenido { justify-content: flex-start; gap: 0; padding: clamp(18px, 3.2vh, 28px) 24px 24px; }
+  .pv-titulo { order: 1; }
+  .pv-frase { order: 2; margin-top: 12px; font-size: clamp(15px, 4.3vw, 17px); line-height: 1.45; color: #c9ced6; }
+  .pv-frase b { font-weight: 600; color: #c6f432; }
+  .pv-caja { order: 3; margin-top: auto; margin-bottom: auto; padding: 12px 0; --alto: clamp(150px, calc(100vh - 424px), 77.78vw); }
+  @supports (height: 100svh) { .pv-caja { --alto: clamp(150px, calc(100svh - 424px), 77.78vw); } }
+  .pv { -webkit-mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent), linear-gradient(transparent, #000 5%, #000 95%, transparent); -webkit-mask-composite: source-in; mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent), linear-gradient(transparent, #000 5%, #000 95%, transparent); mask-composite: intersect; }
+  /* Pausa: sin botón a la vista; toda la animación se toca para pausar o seguir. El ícono solo aparece mientras está en pausa */
+  .pv-pausa:not([hidden]) { inset: 0; width: 100%; height: 100%; border: 0; background: transparent; -webkit-tap-highlight-color: transparent; }
+  .pv-pausa svg { box-sizing: border-box; width: 48px; height: 48px; padding: 16px; border-radius: 50%; background: rgba(18, 20, 22, .72); opacity: 0; transform: scale(.8); transition: opacity .2s ease, transform .2s ease; }
+  .pv-pausa.pv-quieta svg { opacity: 1; transform: none; }
+  main .pv-pausa:focus-visible { outline: 2px solid #c6f432 !important; outline-offset: -6px; }
+  .pv-botones { order: 4; gap: 10px; }
+  /* Botones: ícono y texto a la izquierda, flecha a la derecha */
+  .pv-btn { min-height: 56px; padding: 0 16px 0 22px; justify-content: flex-start; gap: 12px; font-size: 17px; }
+  .pv-btn-1 { padding-right: 9px; }
+  .pv-flecha { width: 38px; height: 38px; margin-left: auto; display: flex !important; align-items: center; justify-content: center; border-radius: 6px; background: #121416; color: #c6f432; transition: transform .15s ease; }
+  .pv-btn-1:active .pv-flecha { transform: translateX(3px); }
+  .pv-rayo { color: #c6f432; }
+  .pv-chevron { margin-left: auto; color: #c9ced6; }
+  .pv-ico { display: block; flex: 0 0 auto; }
+  .pv-btn-2 { min-height: 50px; background: #1e2022; border-color: #36393d; color: #f4f4f2; font-weight: 600; }
+  .nk-btn-secundario.pv-btn-2:hover { border-color: #c6f432 !important; color: #c6f432 !important; }
 
   /* 2. Secciones en claro. Lo que va dentro de una tarjeta conserva sus colores para fondo oscuro */
   #que-puedes-lograr, #servicios, #equipo { background: #f4f4f2 !important; }
@@ -69,21 +79,25 @@
   #contacto .nk-cierre-contenido > p { font-family: 'Space Grotesk', Arial, sans-serif; font-weight: 500; font-size: clamp(21px, 6vw, 26px) !important; line-height: 1.3; letter-spacing: -.01em; color: #f4f4f2 !important; text-wrap: balance; }
   #contacto .nk-btn-primario { animation: none; box-shadow: none; width: 100%; max-width: 420px; justify-content: center; padding: 0 12px !important; font-size: clamp(16px, 4.6vw, 18px) !important; white-space: nowrap; }
 }
-@media (min-width: 600px) and (max-width: 860px) {
-  .pv-caja { --alto: clamp(150px, calc(100vh - 450px), 77.78vw); }
-  @supports (height: 100svh) { .pv-caja { --alto: clamp(150px, calc(100svh - 450px), 77.78vw); } }
+@media (max-width: 599px) {
+  .pv-botones { flex-direction: column; }
+  .pv-btn { flex: none; }
 }
 /* Encabezado: grafito sólido siempre, menú a la derecha y un solo "Agenda una reunión" a la vista (cta-celular.js) */
 @media (max-width: 860px) {
-  .nk-root > header { background: #111418 !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
-  .nk-menu-btn { order: 2; border-color: #6b7280; }
+  .nk-root > header { background: #121416 !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+  /* Menú con tres líneas que se convierten en una X al abrir */
+  .nk-menu-btn { order: 2; gap: 4px; background: #1e2022; border-color: #36393d; }
+  .nk-menu-btn::after { content: ""; order: 1; width: 18px; height: 2px; background: #f4f4f2; }
+  .nk-menu-btn span:last-child { order: 2; }
+  .nk-menu-btn[aria-expanded="true"]::after { opacity: 0; }
+  .nk-menu-btn[aria-expanded="true"] span:first-child { transform: translateY(6px) rotate(45deg); }
+  .nk-menu-btn[aria-expanded="true"] span:last-child { transform: translateY(-6px) rotate(-45deg); }
   .nk-nav-cta { visibility: hidden; opacity: 0; transition: opacity .2s ease, visibility .2s, background-color .2s ease; }
   .nk-nav-cta.nk-cta-visible { visibility: visible; opacity: 1; }
 
   /* Todos los botones con las mismas esquinas de las tarjetas (8 px) */
-  .pv-btn, .nk-nav-cta, .nk-menu-btn, .pv-pausa:not([hidden]), .nk-carrusel-flecha, #contacto .nk-btn-primario { border-radius: 8px !important; }
-  .pv-btn-1 { box-shadow: 0 8px 16px -8px rgba(94, 122, 14, .55); }
-  .pv-btn-2 { box-shadow: 0 8px 16px -8px rgba(17, 20, 24, .55); }
+  .pv-btn, .nk-nav-cta, .nk-menu-btn, .nk-carrusel-flecha, #contacto .nk-btn-primario { border-radius: 8px !important; }
 }
 
 /* Conoce a nuestro equipo: tarjeta con foto (solo celular; en computador sigue el resumen de siempre) */
@@ -109,3 +123,45 @@
 }
 @media (max-width: 340px) { #equipo .nk-etiqueta { font-size: 16px; } }
 @media (min-width: 600px) and (max-width: 860px) { .eq { max-width: 440px; } }
+
+
+/* Ritmo de celular: las cinco secciones del medio comparten la misma altura (--sec).
+   Las altas se compactan y las bajas se estiran: la tarjeta, o la foto en Equipo, ocupa el espacio que queda */
+@media (max-width: 760px) {
+  :is(#que-puedes-lograr, #servicios, #como-trabajamos, #tecnologias, #equipo) { --sec: 768px; box-sizing: border-box; min-height: var(--sec); display: flex; flex-direction: column; }
+  :is(#que-puedes-lograr, #servicios, #como-trabajamos, #equipo) > div { flex: 1 1 auto; box-sizing: border-box; width: 100%; min-width: 0; gap: 20px !important; }
+  main .nk-carrusel { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; }
+  main .nk-carrusel-riel { flex: 1 1 auto; padding-bottom: 20px !important; }
+  main .nk-carrusel-riel > * { flex-basis: 90%; }
+
+  /* Qué puedes lograr: la foto toma el alto que deja libre la solución */
+  .par { grid-template-rows: 1fr auto; }
+  .par-foto { min-height: 236px; }
+  .par-foto > .nk-flota { top: 12px !important; left: 12px !important; right: 12px !important; }
+  .par-foto > .nk-flota > div { gap: 5px !important; }
+  .par-foto > div:last-child { padding: 14px 18px !important; gap: 4px !important; }
+  .par-foto > div:last-child p { font-size: 17px !important; line-height: 1.35 !important; }
+  .par-sol { padding: 14px 18px 16px; gap: 8px; }
+  .par-sol h3 { font-size: 18px; }
+  .par-sol p { font-size: 14.5px; line-height: 1.4; margin-top: 2px; }
+
+  /* Lo que hacemos: escena, lista y nota más compactas */
+  #servicios > div > div:first-child { gap: 12px !important; }
+  #servicios > div > div:first-child > p { font-size: 15px !important; line-height: 1.4; }
+  .nk-svc-escena { height: 86px; padding: 9px 12px; }
+  .nk-svc-barras { height: 34px; }
+  #servicios .nk-carrusel-riel > article { padding: 16px 16px 14px !important; gap: 8px !important; }
+  #servicios .nk-carrusel-riel ul { font-size: 14px !important; line-height: 1.4; }
+  #servicios .nk-carrusel-riel .nk-svc-nota { padding: 6px 10px !important; line-height: 1.38; }
+  #servicios .nk-carrusel-riel .nk-svc-logro { padding-top: 10px !important; line-height: 1.4; }
+
+  /* Cómo trabajamos: menos aire entre número, título y entregable */
+  #como-trabajamos > div > div:first-child { gap: 12px !important; }
+  #tecnologias { gap: 20px !important; }
+  #tecnologias > div:first-child { gap: 12px !important; }
+  #como-trabajamos .nk-carrusel-riel > li { padding: 18px 18px 16px !important; gap: 8px !important; }
+
+  /* Equipo: la foto crece hasta completar la altura */
+  .eq { flex: 1 1 auto; display: flex; flex-direction: column; }
+  .eq-foto { flex: 1 1 auto; aspect-ratio: auto; min-height: 300px; }
+}
