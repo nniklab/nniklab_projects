@@ -1,0 +1,61 @@
+/* Propuesta v1.8: portada con video y tarjetas problema + solución */
+.pv-zona { position: relative; overflow: hidden; border-bottom: 1px solid #2e333b; background: #111418; }
+.pv-titulo { margin: 0; font-family: 'Space Grotesk', Arial, sans-serif; font-weight: 700; letter-spacing: -.03em; }
+.pv-frase { margin: 0; color: #d3d7dd; }
+.pv-frase b { font-weight: inherit; }
+.pv-botones { display: flex; }
+.pv-btn { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-height: 52px; text-decoration: none; font-size: 16px; white-space: nowrap; }
+.pv-btn-1 { background: #c6f432; color: #111418; font-weight: 600; }
+.pv-btn-2 { border: 1px solid #6b7280; color: #f4f4f2; font-weight: 500; }
+.pv { display: block; width: 100%; height: 100%; object-fit: cover; }
+.pv-pausa:not([hidden]) { position: absolute; z-index: 2; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 1px solid #6b7280; border-radius: 0; background: #111418; color: #f4f4f2; cursor: pointer; }
+
+/* Computador: texto a la izquierda, animación a la derecha */
+@media (min-width: 861px) {
+  .pv-contenido { box-sizing: border-box; max-width: 1248px; min-height: clamp(560px, calc(100vh - 82px), 923px); margin: 0 auto; padding: 48px 24px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+  .pv-contenido > :not(.pv-caja) { position: relative; z-index: 1; }
+  .pv-titulo { font-size: clamp(35px, 4.4vw, 68px); line-height: 1.06; }
+  .pv-frase { margin-top: 24px; font-size: 20px; line-height: 1.5; }
+  .pv-frase span { display: block; }
+  .pv-botones { gap: 16px; margin-top: 40px; }
+  .pv-btn { padding: 0 28px; }
+  .pv-caja { position: absolute; top: 0; right: 0; bottom: 0; margin: auto 0; height: 100%; max-height: 56.25vw; aspect-ratio: 16 / 9; }
+  .pv { object-position: 100% 50%; background: url("../video/portada-web.jpg") 100% 50% / cover; -webkit-mask-image: linear-gradient(to right, transparent 2%, #000 34%), linear-gradient(transparent, #000 10%, #000 95%, transparent); -webkit-mask-composite: source-in; mask-image: linear-gradient(to right, transparent 2%, #000 34%), linear-gradient(transparent, #000 10%, #000 95%, transparent); mask-composite: intersect; }
+  .pv-pausa:not([hidden]) { right: 24px; bottom: 16px; }
+}
+@media (min-width: 861px) and (max-width: 1240px) { .pv-frase { max-width: 320px; text-wrap: balance; } }
+
+/* Celular: título, animación, texto y botones, todo a la vista. La animación toma el alto que queda (355 px = encabezado, textos y botones) */
+@media (max-width: 860px) {
+  .pv-contenido { box-sizing: border-box; min-height: calc(100vh - 70px); min-height: calc(100svh - 70px); padding: clamp(14px, 2.4vh, 24px) 24px; display: flex; flex-direction: column; justify-content: space-between; gap: clamp(10px, 2.2vh, 20px); }
+  .pv-titulo { font-size: clamp(28px, 8.7vw, 44px); line-height: 1.08; }
+  .pv-caja { position: relative; margin: 0 -24px; display: flex; justify-content: center; --alto: clamp(170px, calc(100vh - 355px), 77.78vw); }
+  @supports (height: 100svh) { .pv-caja { --alto: clamp(170px, calc(100svh - 355px), 77.78vw); } }
+  .pv { width: auto; height: var(--alto); aspect-ratio: 9 / 7; max-width: 100%; background: url("../video/portada-celular.jpg") 50% 50% / cover; -webkit-mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent); mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent); }
+  .pv-pausa:not([hidden]) { top: 0; right: 24px; }
+  .pv-frase { font-size: clamp(16px, 2.55vh, 17px); line-height: 1.4; text-wrap: pretty; }
+  .pv-botones { gap: clamp(8px, 3vw, 12px); }
+  .pv-btn { flex: 1 1 auto; min-height: clamp(48px, 7.6vh, 54px); padding: 0 6px; font-size: clamp(14px, 4.4vw, 16px); }
+}
+@media (max-width: 599px) and (min-height: 800px) {
+  .pv-frase { font-size: 19px; }
+  .pv-botones { flex-direction: column; }
+  .pv-btn { flex: none; min-height: 56px; }
+}
+
+/* Lo que te frena: tarjetas problema + solución */
+.par-riel { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.par { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); border: 1px solid #2e333b; border-radius: 8px; overflow: hidden; background: #1a1d22; }
+.par-foto { position: relative; min-height: 400px; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; }
+.par-sol { padding: 24px; display: flex; flex-direction: column; justify-content: center; gap: 18px; }
+.par-rot { color: #c6f432; font-weight: 600; font-size: 15px; }
+.par-sol h3 { margin: 0; font: 500 22px/1.2 'Space Grotesk', Arial, sans-serif; }
+.par-sol p { margin: 6px 0 0; color: #b4bac4; font-size: 16px; line-height: 1.5; }
+@media (max-width: 1080px) and (min-width: 761px) { .par-riel { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 760px) {
+  .par { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
+  .nk-bg-lineas .nk-carrusel-riel > article.par { min-height: 0 !important; }
+  .par-foto { min-height: 330px; }
+  .par-sol { padding: 18px 20px; gap: 12px; justify-content: flex-start; }
+  .par-sol h3 { font-size: 19px; } .par-sol p { font-size: 15px; margin-top: 3px; }
+}

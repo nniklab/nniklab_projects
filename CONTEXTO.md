@@ -55,7 +55,7 @@ En una conversación nueva con Claude, pide: "conecta el repo nniklab/nniklab_pr
 ## Próximos pasos
 
 - company: producir en Claude Design el video `n8n-pedido-automatico` (v1) siguiendo su README y guardar el MP4 y sus recursos editables en su carpeta.
-- company: mejoras al sitio (próxima versión v1.8), dominio propio, formulario de n8n y foto para "Conoce a nuestro equipo".
+- company: dominio propio, formulario de n8n y foto para "Conoce a nuestro equipo" (hoy hay una silueta en la v1.8).
 - company (más adelante): conector de n8n para el formulario y redes sociales.
 - company (más adelante): video publicitario "Cómo se conectan" (ver `company/06-publicidad/ideas/video-como-se-conectan/`).
 - company: detalle de cada servicio, misión, visión y valores, tarjeta de presentación final.

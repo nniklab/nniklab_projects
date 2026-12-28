@@ -23,6 +23,8 @@
 <link rel="preload" href="assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/fuentes.css">
 <link rel="stylesheet" href="assets/css/nniklab.css">
+<link rel="stylesheet" href="assets/css/v18.css">
+<link rel="stylesheet" href="assets/css/claro-movil.css">
 </head>
 <body>
 <a class="nk-saltar" href="#contenido">Saltar al contenido</a>
@@ -33,8 +35,8 @@
 <nav class="nk-nav" aria-label="Principal" style="max-width: 1200px; margin: 0 auto; padding: 16px 24px; display: flex; align-items: center; justify-content: space-between; gap: 24px">
 <a href="#inicio" aria-label="nniklab, inicio" style="display: flex; align-items: center"><img src="assets/img/marca/nniklab-logo-oscuro.svg" alt="nniklab" style="height: 26px; width: auto; display: block"></a>
 <div id="nk-menu" class="nk-nav-links" style="display: flex; gap: 32px; font-size: 15px">
-<a href="#servicios" style="color: #9ca3af; text-decoration: none">Servicios</a>
 <a href="#que-puedes-lograr" style="color: #9ca3af; text-decoration: none">Qué puedes lograr</a>
+<a href="#servicios" style="color: #9ca3af; text-decoration: none">Servicios</a>
 <a href="#como-trabajamos" style="color: #9ca3af; text-decoration: none">Cómo trabajamos</a>
 <a href="#tecnologias" style="color: #9ca3af; text-decoration: none">Tecnologías</a>
 <a href="#equipo" style="color: #9ca3af; text-decoration: none">Nuestro equipo</a>
@@ -47,82 +49,33 @@
 
 <!-- 1. Portada -->
 <main id="contenido">
-<section id="inicio" class="nk-bg-ondas" data-halo-zona style="position: relative; overflow: hidden; border-bottom: 1px solid #2e333b">
-<div class="nk-grid-bg" aria-hidden="true" style="position: absolute; inset: 0; opacity: 0.5"></div>
-<div aria-hidden="true" class="nk-halo nk-portada-fondo" id="nk-halo" style="position: absolute; left: 0; top: 0; width: 720px; height: 720px; pointer-events: none"><div class="nk-halo-luz" style="width: 100%; height: 100%; border-radius: 50%; background: radial-gradient(circle, rgba(198, 244, 50, 0.11) 0%, rgba(198, 244, 50, 0.04) 35%, rgba(198, 244, 50, 0) 65%)"></div></div>
-<div class="nk-portada-contenido" style="position: relative; max-width: 1200px; margin: 0 auto; padding: 112px 24px 128px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(460px, 100%), 1fr)); gap: 64px; align-items: center">
-<div class="nk-h-flujos nk-portada-fondo" aria-hidden="true">
-<span class="nk-h-l nk-h-x nk-h-arriba"><i></i></span>
-<span class="nk-h-l nk-h-x nk-h-abajo"><i></i></span>
-<span class="nk-h-l nk-h-y nk-h-bus1"><i></i></span>
-<span class="nk-h-l nk-h-y nk-h-sube nk-h-bus2"><i></i></span>
-<span class="nk-h-l nk-h-x nk-h-corta nk-h-tramo nk-h-t1"><i></i></span>
-<span class="nk-h-l nk-h-x nk-h-corta nk-h-tramo nk-h-t2"><i></i></span>
-<span class="nk-h-l nk-h-x nk-h-corta nk-h-tramo nk-h-t3"><i></i></span>
-<span class="nk-h-l nk-h-x nk-h-corta nk-h-tramo nk-h-t4"><i></i></span>
-<span class="nk-h-l nk-h-x nk-h-fuera"><i></i></span>
+<section id="inicio" class="pv-zona">
+<!-- Portada "Del caos a la decisión" (Remotion: nniklab-caos-a-decision-horizontal y -celular). portada-video.js elige el video según el ancho; la imagen fija está en v18.css -->
+<div class="pv-contenido">
+<h1 class="pv-titulo nk-entra">Datos que trabajan.<br>Procesos que fluyen.</h1>
+<div class="pv-caja">
+<video id="portada-video" class="pv" muted loop playsinline preload="none" data-ancho="assets/video/portada-web.mp4" data-celular="assets/video/portada-celular.mp4" aria-label="Archivos y mensajes sueltos se convierten en un tablero, en tareas que se resuelven solas y en una decisión con IA"></video>
+<button type="button" id="pv-pausa" class="pv-pausa" aria-label="Pausar animación" hidden><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h3.5v12H3zM9.5 2H13v12H9.5z" fill="currentColor"></path></svg></button>
 </div>
-<div style="display: flex; flex-direction: column; gap: 32px">
-<div class="nk-entra" style="font-family: 'JetBrains Mono', Consolas, monospace; font-size: 13px; letter-spacing: 1px; color: #c6f432">&gt; AI, Data &amp; Automation<span class="nk-cursor" aria-hidden="true">_</span></div>
-<h1 class="nk-entra-2" style="margin: 0; font-family: 'Space Grotesk', Arial, sans-serif; font-weight: 700; font-size: clamp(44px, 6vw, 76px); line-height: 1.0; letter-spacing: -2px; text-wrap: balance">Datos que trabajan.<br>Procesos que <span style="background: #c6f432; color: #111418; padding: 0 12px; display: inline-block">fluyen.</span></h1>
-<p class="nk-entra-3" style="margin: 0; max-width: 520px; color: #9ca3af; font-size: 19px; text-wrap: pretty">Diseñamos el flujo de tu información, automatizamos tus procesos y sumamos agentes de IA para que tu negocio decida mejor y trabaje menos.</p>
-<div class="nk-entra-3" style="display: flex; flex-wrap: wrap; gap: 16px">
-<a href="#contacto" class="nk-btn-primario" style="display: inline-flex; align-items: center; box-sizing: border-box; background: #c6f432; color: #111418; text-decoration: none; border-radius: 0; padding: 16px 28px; min-height: 52px; font-family: 'Inter', Arial, sans-serif; font-size: 16px; font-weight: 600">Agenda una reunión</a>
-<a href="#servicios" class="nk-btn-secundario" style="display: inline-flex; align-items: center; gap: 8px; border: 1px solid #2e333b; color: #f4f4f2; text-decoration: none; padding: 16px 28px; min-height: 52px; box-sizing: border-box; font-size: 16px; font-weight: 500">Ver servicios <span aria-hidden="true">→</span></a>
-</div>
-</div>
-
-<!-- Visual: tus sistemas → núcleo nniklab (automatización + IA) → tablero para decidir -->
-<div class="nk-entra-3 nk-portada-visual nk-hub" role="img" aria-label="Animación: tus sistemas (Excel, ERP, CRM y correo) envían sus datos a nniklab, que los procesa con automatización e IA y actualiza un tablero para decidir">
-<div class="nk-hub-cab"><span style="color: #c6f432">&gt; flujo_en_vivo</span><span style="color: #9ca3af">sistemas → nniklab → decisiones</span></div>
-<p class="nk-hub-titulo">Tus sistemas, conectados en <span style="color: #c6f432">un solo flujo</span>.</p>
-<div class="nk-hub-diagrama">
-<div class="nk-hub-fuentes">
-<div class="nk-hub-fuente"><span class="nk-hub-tag">XLS</span>Excel</div>
-<div class="nk-hub-fuente"><span class="nk-hub-tag">ERP</span>Ventas</div>
-<div class="nk-hub-fuente"><span class="nk-hub-tag">CRM</span>Clientes</div>
-<div class="nk-hub-fuente"><span class="nk-hub-tag">@</span>Correo</div>
-</div>
-<div class="nk-hub-carriles">
-<span class="nk-h-l nk-h-x nk-hub-c1"><i></i></span>
-<span class="nk-h-l nk-h-x nk-hub-c2"><i></i></span>
-<span class="nk-h-l nk-h-x nk-hub-c3"><i></i></span>
-<span class="nk-h-l nk-h-x nk-hub-c4"><i></i></span>
-<span class="nk-h-l nk-h-y nk-hub-bus"></span>
-</div>
-<div class="nk-hub-centro">
-<div class="nk-hub-ni">n<b>ı</b></div>
-<span class="nk-hub-sub">automatización<br>+ agentes IA</span>
-</div>
-<div class="nk-hub-salida"><span class="nk-h-l nk-h-x"><i></i></span></div>
-<div class="nk-hub-tablero">
-<span style="color: #c6f432">tablero · hoy</span>
-<div class="nk-hub-kpi"><span>ventas</span><b>$ 12.480</b></div>
-<div class="nk-hub-kpi"><span>pedidos</span><b>86</b></div>
-<div class="nk-hub-kpi"><span>pendientes</span><b class="nk-lima">0</b></div>
-<svg viewBox="0 0 120 30" preserveAspectRatio="none" fill="none" aria-hidden="true"><polyline pathLength="1" points="0,26 20,23 40,24 60,17 80,14 100,9 120,4" stroke="#c6f432" stroke-width="2" vector-effect="non-scaling-stroke"></polyline></svg>
-</div>
-</div>
-<div class="nk-hub-pasos">
-<div class="nk-hub-paso"><span></span><span>DATOS</span></div>
-<div class="nk-hub-paso"><span></span><span>AUTOMATIZACIÓN + IA</span></div>
-<div class="nk-hub-paso"><span></span><span>DECISIONES</span></div>
-</div>
+<p class="pv-frase nk-entra-2"><span>Menos trabajo manual y respuestas claras para decidir.</span> <span><b>Datos, automatización o IA:</b> empieza por lo que necesitas.</span></p>
+<div class="pv-botones nk-entra-3">
+<a href="#contacto" class="nk-btn-primario pv-btn pv-btn-1">Agenda una reunión</a>
+<a href="#servicios" class="nk-btn-secundario pv-btn pv-btn-2">Ver servicios</a>
 </div>
 </div>
 </section>
 
 <!-- 2. Lo que te frena -->
-<section class="nk-bg-lineas" style="border-bottom: 1px solid #2e333b">
+<section id="que-puedes-lograr" class="nk-bg-lineas" style="border-bottom: 1px solid #2e333b">
 <div style="max-width: 1200px; margin: 0 auto; padding: clamp(64px, 8vw, 96px) 24px; display: flex; flex-direction: column; gap: 48px">
 <div style="display: flex; flex-direction: column; gap: 16px; max-width: 720px">
-<div class="nk-etiqueta" style="font-family: 'JetBrains Mono', Consolas, monospace; color: #c6f432">/lo_que_te_frena</div>
-<h2 style="margin: 0; font-family: 'Space Grotesk', Arial, sans-serif; font-weight: 700; font-size: clamp(32px, 4vw, 44px); line-height: 1.1; letter-spacing: -1.5px">¿Te suena familiar?<br>Esto te quita tiempo y dinero.</h2>
+<div class="nk-etiqueta" style="font-family: 'JetBrains Mono', Consolas, monospace; color: #c6f432">/qué_puedes_lograr</div>
+<h2 style="margin: 0; font-family: 'Space Grotesk', Arial, sans-serif; font-weight: 700; font-size: clamp(32px, 4vw, 44px); line-height: 1.1; letter-spacing: -1.5px">¿Te suena familiar?<br>Así lo resolvemos.</h2>
 </div>
-<div class="nk-carrusel" data-duracion="5000" style="--nk-dur: 5s" aria-roledescription="carrusel" aria-label="Lo que te frena">
-<div class="nk-carrusel-riel" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 24px">
+<div class="nk-carrusel" data-duracion="5000" style="--nk-dur: 5s" aria-roledescription="carrusel" aria-label="Problemas y soluciones">
+<div class="nk-carrusel-riel par-riel">
 
-<article class="nk-card" style="position: relative; min-height: 460px; border: 1px solid #2e333b; border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; background: #111418">
+<article class="nk-card par"><div class="par-foto">
 <picture><source srcset="assets/img/fotos/papeles-escritorio-tima-miroshnichenko.webp" type="image/webp"><img src="assets/img/fotos/papeles-escritorio-tima-miroshnichenko.jpg" alt="Escritorio cubierto de reportes impresos y papeles sueltos junto a una laptop" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block" loading="lazy" decoding="async"></picture>
 <div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(17, 20, 24, 0.25) 0%, rgba(17, 20, 24, 0.55) 45%, rgba(17, 20, 24, 0.97) 100%)"></div>
 <div class="nk-flota" aria-hidden="true" style="position: absolute; top: 20px; left: 16px; right: 16px">
@@ -137,9 +90,9 @@
 <div style="display: flex; gap: 12px; align-items: baseline; font-family: 'JetBrains Mono', Consolas, monospace; font-size: 12px; letter-spacing: 1px"><span style="color: #c6f432">01</span><span style="color: #c9ced6">DISPERSIÓN</span></div>
 <p style="margin: 0; font-size: 19px; line-height: 1.45; font-weight: 500">Tu información está repartida entre Excel, sistemas y correos.</p>
 </div>
-</article>
+</div><div class="par-sol"><span class="par-rot">Lo resolvemos con</span><div><h3>Una sola fuente de verdad</h3><p>La información de varios sistemas en un almacén de datos, con indicadores que todos leen igual.</p></div></div></article>
 
-<article class="nk-card" style="position: relative; min-height: 460px; border: 1px solid #2e333b; border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; background: #111418">
+<article class="nk-card par"><div class="par-foto">
 <picture><source srcset="assets/img/fotos/trabajo-nocturno-oktay-koseoglu.webp" type="image/webp"><img src="assets/img/fotos/trabajo-nocturno-oktay-koseoglu.jpg" alt="Una persona trabaja sola de noche frente a su laptop en la oficina" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block" loading="lazy" decoding="async"></picture>
 <div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(17, 20, 24, 0.25) 0%, rgba(17, 20, 24, 0.55) 45%, rgba(17, 20, 24, 0.97) 100%)"></div>
 <div class="nk-flota nk-d2" aria-hidden="true" style="position: absolute; top: 20px; left: 16px; right: 16px">
@@ -152,9 +105,9 @@
 <div style="display: flex; gap: 12px; align-items: baseline; font-family: 'JetBrains Mono', Consolas, monospace; font-size: 12px; letter-spacing: 1px"><span style="color: #c6f432">02</span><span style="color: #c9ced6">TRABAJO MANUAL</span></div>
 <p style="margin: 0; font-size: 19px; line-height: 1.45; font-weight: 500">Cada semana alguien arma reportes a mano.</p>
 </div>
-</article>
+</div><div class="par-sol"><span class="par-rot">Lo resolvemos con</span><div><h3>Reportes que llegan solos</h3><p>El reporte semanal se genera y se envía por correo cada lunes, sin que nadie lo arme.</p></div></div></article>
 
-<article class="nk-card" style="position: relative; min-height: 460px; border: 1px solid #2e333b; border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; background: #111418">
+<article class="nk-card par"><div class="par-foto">
 <picture><source srcset="assets/img/fotos/digitando-documento-vanessa-garcia.webp" type="image/webp"><img src="assets/img/fotos/digitando-documento-vanessa-garcia.jpg" alt="Un hombre digita en su laptop un documento que tiene impreso al lado" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block" loading="lazy" decoding="async"></picture>
 <div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(17, 20, 24, 0.25) 0%, rgba(17, 20, 24, 0.55) 45%, rgba(17, 20, 24, 0.97) 100%)"></div>
 <div class="nk-flota nk-d3" aria-hidden="true" style="position: absolute; top: 20px; left: 16px; right: 16px">
@@ -168,9 +121,9 @@
 <div style="display: flex; gap: 12px; align-items: baseline; font-family: 'JetBrains Mono', Consolas, monospace; font-size: 12px; letter-spacing: 1px"><span style="color: #c6f432">03</span><span style="color: #c9ced6">TAREAS REPETITIVAS</span></div>
 <p style="margin: 0; font-size: 19px; line-height: 1.45; font-weight: 500">Tu equipo pierde horas en tareas repetitivas.</p>
 </div>
-</article>
+</div><div class="par-sol"><span class="par-rot">Lo resolvemos con</span><div><h3>Sistemas sincronizados</h3><p>Un pedido del CRM se crea en el ERP y en facturación sin volver a digitarlo.</p></div><div><h3>Facturas leídas por un agente</h3><p>La IA extrae los datos, los valida y los carga al sistema.</p></div></div></article>
 
-<article class="nk-card" style="position: relative; min-height: 460px; border: 1px solid #2e333b; border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; background: #111418">
+<article class="nk-card par"><div class="par-foto">
 <picture><source srcset="assets/img/fotos/duda-documento-kaboompics.webp" type="image/webp"><img src="assets/img/fotos/duda-documento-kaboompics.jpg" alt="Un hombre revisa un documento con expresión de duda" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block" loading="lazy" decoding="async"></picture>
 <div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(17, 20, 24, 0.25) 0%, rgba(17, 20, 24, 0.55) 45%, rgba(17, 20, 24, 0.97) 100%)"></div>
 <div class="nk-flota nk-d4" aria-hidden="true" style="position: absolute; top: 20px; left: 16px; right: 16px">
@@ -183,20 +136,29 @@
 <div style="display: flex; gap: 12px; align-items: baseline; font-family: 'JetBrains Mono', Consolas, monospace; font-size: 12px; letter-spacing: 1px"><span style="color: #c6f432">04</span><span style="color: #c9ced6">DECISIONES A CIEGAS</span></div>
 <p style="margin: 0; font-size: 19px; line-height: 1.45; font-weight: 500">Las decisiones se toman sin datos confiables o a destiempo.</p>
 </div>
-</article>
+</div><div class="par-sol"><span class="par-rot">Lo resolvemos con</span><div><h3>Dashboard que se actualiza solo</h3><p>El ERP y los Excel de cada sucursal, integrados cada noche en Power BI.</p></div><div><h3>Pregúntale a tus datos</h3><p>Un agente responde “¿cuánto vendimos ayer en Quito?”.</p></div></div></article>
 
 </div>
 <div class="nk-carrusel-controles">
-<button type="button" class="nk-carrusel-flecha nk-carrusel-ant" aria-label="Lo que te frena: anterior"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 10H4M9 5l-5 5 5 5"></path></svg></button>
+<button type="button" class="nk-carrusel-flecha nk-carrusel-ant" aria-label="Problemas y soluciones: anterior"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 10H4M9 5l-5 5 5 5"></path></svg></button>
 <div class="nk-carrusel-puntos">
-<button type="button" class="nk-carrusel-punto nk-activo" aria-label="Lo que te frena: ver 1 de 4"><span></span></button>
-<button type="button" class="nk-carrusel-punto" aria-label="Lo que te frena: ver 2 de 4"><span></span></button>
-<button type="button" class="nk-carrusel-punto" aria-label="Lo que te frena: ver 3 de 4"><span></span></button>
-<button type="button" class="nk-carrusel-punto" aria-label="Lo que te frena: ver 4 de 4"><span></span></button>
+<button type="button" class="nk-carrusel-punto nk-activo" aria-label="Problemas y soluciones: ver 1 de 4"><span></span></button>
+<button type="button" class="nk-carrusel-punto" aria-label="Problemas y soluciones: ver 2 de 4"><span></span></button>
+<button type="button" class="nk-carrusel-punto" aria-label="Problemas y soluciones: ver 3 de 4"><span></span></button>
+<button type="button" class="nk-carrusel-punto" aria-label="Problemas y soluciones: ver 4 de 4"><span></span></button>
 </div>
-<button type="button" class="nk-carrusel-flecha nk-carrusel-sig" aria-label="Lo que te frena: siguiente"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"></path></svg></button>
+<button type="button" class="nk-carrusel-flecha nk-carrusel-sig" aria-label="Problemas y soluciones: siguiente"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"></path></svg></button>
 </div>
 </div>
+<article class="nk-card nk-combinado" style="background: #111418; border: 1px solid #c6f432; border-radius: 8px; padding: 32px; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; align-items: baseline"><div style="display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'JetBrains Mono', Consolas, monospace; font-size: 12px; letter-spacing: 1px; color: #c6f432">COMBINADO · DATOS + AUTOMATIZACIÓN + IA</span><h3 style="margin: 0; font-family: 'Space Grotesk', Arial, sans-serif; font-size: 26px; font-weight: 500; line-height: 1.2">Un pedido, de principio a fin</h3></div></div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-size: 15px">
+<span style="border: 1px solid #2e333b; padding: 12px 16px; background: #1a1d22">El cliente escribe por WhatsApp</span><span aria-hidden="true" style="color: #c6f432">→</span>
+<span style="border: 1px solid #2e333b; padding: 12px 16px; background: #1a1d22">Un agente interpreta el pedido</span><span aria-hidden="true" style="color: #c6f432">→</span>
+<span style="border: 1px solid #2e333b; padding: 12px 16px; background: #1a1d22">La automatización lo registra</span><span aria-hidden="true" style="color: #c6f432">→</span>
+<span style="background: #c6f432; color: #111418; padding: 12px 16px; font-weight: 600">El dashboard se actualiza</span>
+</div>
+</article>
 </div>
 </section>
 
@@ -275,49 +237,7 @@
 </div>
 </section>
 
-<!-- 4. Qué puedes lograr -->
-<section id="que-puedes-lograr" style="background: #1a1d22; border-bottom: 1px solid #2e333b">
-<div style="max-width: 1200px; margin: 0 auto; padding: clamp(64px, 8vw, 96px) 24px; display: flex; flex-direction: column; gap: 48px">
-<div style="display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 24px">
-<div style="display: flex; flex-direction: column; gap: 16px; max-width: 720px">
-<div class="nk-etiqueta" style="font-family: 'JetBrains Mono', Consolas, monospace; color: #c6f432">/qué_puedes_lograr</div>
-<h2 style="margin: 0; font-family: 'Space Grotesk', Arial, sans-serif; font-weight: 700; font-size: clamp(32px, 4vw, 44px); line-height: 1.1; letter-spacing: -1.5px">Lo que podemos construir para ti.</h2>
-</div>
-<p style="margin: 0; max-width: 360px; color: #9ca3af; font-size: 14px">Procesos de ejemplo que se resuelven con nuestros servicios.</p>
-</div>
-<div class="nk-carrusel" data-duracion="5000" style="--nk-dur: 5s" aria-roledescription="carrusel" aria-label="Qué puedes lograr">
-<div class="nk-carrusel-riel" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 24px">
-<article class="nk-card" style="background: #111418; border: 1px solid #2e333b; border-radius: 8px; padding: 24px; display: flex; flex-direction: column; gap: 12px"><span style="font-family: 'JetBrains Mono', Consolas, monospace; font-size: 12px; letter-spacing: 1px; color: #c6f432">DATOS</span><h3 style="margin: 0; font-family: 'Space Grotesk', Arial, sans-serif; font-size: 22px; font-weight: 500; line-height: 1.2">Dashboard de ventas que se actualiza solo</h3><p style="margin: 0; color: #9ca3af; font-size: 16px">Los datos del ERP y los Excel de cada sucursal se integran cada noche en un tablero de Power BI.</p></article>
-<article class="nk-card" style="background: #111418; border: 1px solid #2e333b; border-radius: 8px; padding: 24px; display: flex; flex-direction: column; gap: 12px"><span style="font-family: 'JetBrains Mono', Consolas, monospace; font-size: 12px; letter-spacing: 1px; color: #c6f432">DATOS</span><h3 style="margin: 0; font-family: 'Space Grotesk', Arial, sans-serif; font-size: 22px; font-weight: 500; line-height: 1.2">Una sola fuente de verdad</h3><p style="margin: 0; color: #9ca3af; font-size: 16px">La información de varios sistemas, centralizada en un almacén de datos, con indicadores que todos leen igual.</p></article>
-<article class="nk-card" style="background: #111418; border: 1px solid #2e333b; border-radius: 8px; padding: 24px; display: flex; flex-direction: column; gap: 12px"><span style="font-family: 'JetBrains Mono', Consolas, monospace; font-size: 12px; letter-spacing: 1px; color: #c6f432">AUTOMATIZACIÓN</span><h3 style="margin: 0; font-family: 'Space Grotesk', Arial, sans-serif; font-size: 22px; font-weight: 500; line-height: 1.2">Reportes que llegan solos</h3><p style="margin: 0; color: #9ca3af; font-size: 16px">El reporte semanal se genera y se envía por correo cada lunes, sin que nadie lo arme.</p></article>
-<article class="nk-card" style="background: #111418; border: 1px solid #2e333b; border-radius: 8px; padding: 24px; display: flex; flex-direction: column; gap: 12px"><span style="font-family: 'JetBrains Mono', Consolas, monospace; font-size: 12px; letter-spacing: 1px; color: #c6f432">AUTOMATIZACIÓN</span><h3 style="margin: 0; font-family: 'Space Grotesk', Arial, sans-serif; font-size: 22px; font-weight: 500; line-height: 1.2">Sistemas sincronizados</h3><p style="margin: 0; color: #9ca3af; font-size: 16px">Un pedido registrado en el CRM se crea en el ERP y en facturación sin volver a digitarlo.</p></article>
-<article class="nk-card" style="background: #111418; border: 1px solid #2e333b; border-radius: 8px; padding: 24px; display: flex; flex-direction: column; gap: 12px"><span style="font-family: 'JetBrains Mono', Consolas, monospace; font-size: 12px; letter-spacing: 1px; color: #c6f432">IA</span><h3 style="margin: 0; font-family: 'Space Grotesk', Arial, sans-serif; font-size: 22px; font-weight: 500; line-height: 1.2">Facturas leídas por un agente</h3><p style="margin: 0; color: #9ca3af; font-size: 16px">La IA extrae los datos de facturas y documentos, los valida y los carga al sistema.</p></article>
-<article class="nk-card" style="background: #111418; border: 1px solid #2e333b; border-radius: 8px; padding: 24px; display: flex; flex-direction: column; gap: 12px"><span style="font-family: 'JetBrains Mono', Consolas, monospace; font-size: 12px; letter-spacing: 1px; color: #c6f432">IA</span><h3 style="margin: 0; font-family: 'Space Grotesk', Arial, sans-serif; font-size: 22px; font-weight: 500; line-height: 1.2">Pregúntale a tus datos</h3><p style="margin: 0; color: #9ca3af; font-size: 16px">Un agente responde en lenguaje natural preguntas como "¿cuánto vendimos ayer en Quito?".</p></article>
-</div>
-<div class="nk-carrusel-controles">
-<button type="button" class="nk-carrusel-flecha nk-carrusel-ant" aria-label="Qué puedes lograr: anterior"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 10H4M9 5l-5 5 5 5"></path></svg></button>
-<div class="nk-carrusel-puntos">
-<button type="button" class="nk-carrusel-punto nk-activo" aria-label="Qué puedes lograr: ver 1 de 6"><span></span></button>
-<button type="button" class="nk-carrusel-punto" aria-label="Qué puedes lograr: ver 2 de 6"><span></span></button>
-<button type="button" class="nk-carrusel-punto" aria-label="Qué puedes lograr: ver 3 de 6"><span></span></button>
-<button type="button" class="nk-carrusel-punto" aria-label="Qué puedes lograr: ver 4 de 6"><span></span></button>
-<button type="button" class="nk-carrusel-punto" aria-label="Qué puedes lograr: ver 5 de 6"><span></span></button>
-<button type="button" class="nk-carrusel-punto" aria-label="Qué puedes lograr: ver 6 de 6"><span></span></button>
-</div>
-<button type="button" class="nk-carrusel-flecha nk-carrusel-sig" aria-label="Qué puedes lograr: siguiente"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"></path></svg></button>
-</div>
-</div>
-<article class="nk-card nk-combinado" style="background: #111418; border: 1px solid #c6f432; border-radius: 8px; padding: 32px; display: flex; flex-direction: column; gap: 24px">
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; align-items: baseline"><div style="display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'JetBrains Mono', Consolas, monospace; font-size: 12px; letter-spacing: 1px; color: #c6f432">COMBINADO · DATOS + AUTOMATIZACIÓN + IA</span><h3 style="margin: 0; font-family: 'Space Grotesk', Arial, sans-serif; font-size: 26px; font-weight: 500; line-height: 1.2">Un pedido, de principio a fin</h3></div></div>
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-size: 15px">
-<span style="border: 1px solid #2e333b; padding: 12px 16px; background: #1a1d22">El cliente escribe por WhatsApp</span><span aria-hidden="true" style="color: #c6f432">→</span>
-<span style="border: 1px solid #2e333b; padding: 12px 16px; background: #1a1d22">Un agente interpreta el pedido</span><span aria-hidden="true" style="color: #c6f432">→</span>
-<span style="border: 1px solid #2e333b; padding: 12px 16px; background: #1a1d22">La automatización lo registra</span><span aria-hidden="true" style="color: #c6f432">→</span>
-<span style="background: #c6f432; color: #111418; padding: 12px 16px; font-weight: 600">El dashboard se actualiza</span>
-</div>
-</article>
-</div>
-</section>
+
 
 <!-- 5. Cómo trabajamos (sección clara) -->
 <section id="como-trabajamos" class="nk-ct" style="background: #f4f4f2; color: #111418">
@@ -492,14 +412,11 @@
 
 <!-- 7. Conoce a nuestro equipo -->
 <section id="equipo" style="background: #1a1d22; border-top: 1px solid #2e333b; border-bottom: 1px solid #2e333b">
-<div style="max-width: 1200px; margin: 0 auto; padding: clamp(64px, 8vw, 96px) 24px; display: flex; flex-direction: column; gap: 48px">
+<div style="max-width: 1200px; margin: 0 auto; padding: clamp(64px, 8vw, 96px) 24px; display: flex; flex-direction: column; gap: 28px">
 <div style="display: flex; flex-direction: column; gap: 16px; max-width: 760px">
 <div class="nk-etiqueta" style="font-family: 'JetBrains Mono', Consolas, monospace; color: #c6f432">/conoce_a_nuestro_equipo</div>
 </div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr)); gap: 48px 64px; align-items: center">
-<div style="display: flex; flex-direction: column; gap: 16px">
-<div role="img" aria-label="Espacio para la foto de Juan Heredia T." style="aspect-ratio: 4 / 5; max-width: 440px; width: 100%; border: 1px dashed #6b7280; border-radius: 8px; display: flex; align-items: center; justify-content: center; background: #111418; color: #9ca3af; font-family: 'JetBrains Mono', Consolas, monospace; font-size: 13px; letter-spacing: 1px">[FOTO DE JUAN]</div>
-</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr)); gap: 48px 64px; align-items: center; max-width: 860px">
 <div style="display: flex; flex-direction: column; gap: 24px">
 <div style="display: flex; flex-direction: column; gap: 6px">
 <span style="font-family: 'Space Grotesk', Arial, sans-serif; font-size: 28px; font-weight: 700; letter-spacing: -0.5px; color: #f4f4f2">Juan Heredia T.</span>
@@ -509,6 +426,8 @@
 <a href="https://www.linkedin.com/in/juanherediat/" class="nk-link" style="align-self: flex-start; color: #c6f432; text-decoration: none; font-weight: 500; display: inline-flex; gap: 8px; align-items: center; min-height: 44px">Ver perfil en LinkedIn <span aria-hidden="true">↗</span></a>
 </div>
 </div>
+<article class="eq eq-a"><!-- Foto pendiente: cambiar este svg por <img src="assets/img/fotos/juan-heredia.webp" alt="Juan Heredia T."> -->
+<div class="eq-foto"><svg viewBox="0 0 200 190" aria-hidden="true"><circle cx="100" cy="78" r="38"/><path d="M22 190c4-46 38-66 78-66s74 20 78 66z"/></svg><div class="eq-pie"><h2 class="eq-nom">Juan Heredia T.</h2><p class="eq-tit">Mgs. Business Intelligence &amp; Analytics</p></div></div><div class="eq-cuerpo"><p class="eq-frase"><b>+10 años</b> liderando proyectos de software, datos y automatización: del diagnóstico a la solución funcionando.</p><a class="eq-li" href="https://www.linkedin.com/in/juanherediat/">Ver perfil en LinkedIn <span aria-hidden="true">↗</span></a></div></article>
 </div>
 </section>
 
@@ -538,7 +457,7 @@
 <div style="font-family: 'JetBrains Mono', Consolas, monospace; font-size: 13px; letter-spacing: 1px; color: #c6f432; background: #1a1d22; border: 1px solid #2e333b; padding: 8px 14px">&gt; siguiente_paso<span class="nk-cursor" aria-hidden="true">_</span></div>
 <h2 style="margin: 0; font-family: 'Space Grotesk', Arial, sans-serif; font-weight: 700; font-size: clamp(44px, 7vw, 88px); line-height: 1.0; letter-spacing: -2.5px; text-wrap: balance">¿Hablamos de tus <span style="background: #c6f432; color: #111418; padding: 0 12px; display: inline-block">datos</span>?</h2>
 <p style="margin: 0; max-width: 540px; color: #c9ced6; font-size: 19px">Cuéntanos qué proceso te quita tiempo o qué información necesitas ver. Te proponemos cómo resolverlo.</p>
-<button type="button" class="nk-btn-primario nk-brillo" style="background: #c6f432; color: #111418; border: 0; border-radius: 0; padding: 20px 36px; min-height: 60px; font-family: 'Inter', Arial, sans-serif; font-size: 18px; font-weight: 600; cursor: pointer">Agenda una reunión <span aria-hidden="true">→</span></button>
+<a href="mailto:nniklab@outlook.com?subject=Quiero%20agendar%20una%20reuni%C3%B3n" class="nk-btn-primario nk-brillo" style="background: #c6f432; color: #111418; border: 0; border-radius: 0; padding: 20px 36px; min-height: 60px; font-family: 'Inter', Arial, sans-serif; font-size: 18px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; box-sizing: border-box; text-decoration: none">Agenda una reunión por correo</a>
 <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 24px; font-family: 'JetBrains Mono', Consolas, monospace; font-size: 13px; color: #9ca3af"><span>o escríbenos:</span><a href="mailto:nniklab@outlook.com" class="nk-link" style="color: #f4f4f2; text-decoration: none">nniklab@outlook.com</a><a href="tel:+593995784113" class="nk-link" style="color: #f4f4f2; text-decoration: none">+593 99 578 4113</a></div>
 </div>
 </section>
@@ -561,5 +480,7 @@
 
 </div>
 <script src="assets/js/nniklab.js" defer></script>
+<script src="assets/js/portada-video.js" defer></script>
+<script src="assets/js/cta-celular.js" defer></script>
 </body>
 </html>
