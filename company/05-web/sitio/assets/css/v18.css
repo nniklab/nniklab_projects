@@ -60,3 +60,12 @@
   .par-sol { padding: 18px 20px; gap: 12px; justify-content: flex-start; }
   .par-sol h3 { font-size: 19px; } .par-sol p { font-size: 15px; margin-top: 3px; }
 }
+
+/* Cierre: agendar por correo o escribir por WhatsApp */
+.nk-cierre-botones { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
+.nk-btn-wa { display: inline-flex; align-items: center; justify-content: center; gap: 12px; box-sizing: border-box; min-height: 60px; padding: 0 32px; border: 1px solid #6b7280; background: #1a1d22; color: #f4f4f2; font-size: 18px; font-weight: 600; text-decoration: none; }
+.nk-btn-wa svg { flex: 0 0 auto; color: #c6f432; }
+@media (max-width: 860px) {
+  .nk-cierre-botones { width: 100%; flex-direction: column; align-items: center; gap: 10px; }
+  .nk-btn-wa { width: 100%; max-width: 420px; min-height: 56px; padding: 0 12px; border-color: #36393d; border-radius: 8px; background: #1e2022; font-size: clamp(16px, 4.6vw, 18px); white-space: nowrap; }
+}
