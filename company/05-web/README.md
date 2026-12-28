@@ -39,6 +39,7 @@ Sitio web de nniklab: una sola página con las secciones definidas en `estructur
 | **v1.8.1** | 2026-12-28 | En celular, el botón "Ver servicios" de la portada pasa de blanco a grafito para que resalte sobre el fondo claro. |
 | **v1.9** | 2026-12-28 | Celular: portada nueva con fondo #121416 completo (título, texto sin marco, animación al centro y botones abajo); "Agenda una reunión" con calendario y flecha, "Ver servicios" con rayo; sin botón de pausa a la vista: la animación se pausa y se reactiva al tocarla; menú de tres líneas; las cinco secciones del medio con la misma altura (768 px). Enlace compartido (WhatsApp, LinkedIn): imagen nueva con el tablero de la animación, direcciones completas en `og:image` y `og:url`, y descripción nueva. El diseño de computador no cambia. |
 | **v1.10** | 2026-12-28 | Cierre: botón "Escríbenos por WhatsApp" junto a "Agenda una reunión por correo" (debajo en celular); abre un chat con el +593 99 578 4113 y un mensaje ya escrito. Usa un ícono de chat genérico, no el logo de WhatsApp. |
+| **v1.10.1** | 2026-12-28 | "Datos, automatización e IA" (antes "o IA") en la portada, en la descripción y en la imagen del enlace compartido, igual que en "Servicios". |
 
 Cada versión nueva se anota aquí y se marca con una etiqueta de git (por ejemplo `web-v1.0`).
 
