@@ -51,12 +51,13 @@ ${NODOS.map((n, i) => `<g data-a="p${i}"><g filter="url(#ped-s)">${re(0, 0, 300,
 const e = {}; svg.querySelectorAll('[data-a]').forEach(x => e[x.dataset.a] = x);
 const at = (k, o) => { for (const n in o) e[k].setAttribute(n, o[n]); };
 const largo = [0, 1, 2].map(i => { const l = e['c' + i].getTotalLength(); at('c' + i, { 'stroke-dasharray': l + ' ' + (l + 20) }); return l; });
-let W = 0, H = 0;
+let W = 0, H = 0, arr = 92; // arr: alto que ocupa el título (una o dos líneas)
+const titulo = caja.querySelector('.ped-cab');
 
 function pintar(t) {
   t = ((t % T) + T) % T; const ap = 1 - tr(t, APAGA, T - .05);
   // Cámara: del mapa completo a cada paso y de vuelta. El área libre deja fuera el título y el rótulo
-  const arr = 92, aba = 84, alto = H - arr - aba, util = W - 36;
+  const aba = 84, alto = H - arr - aba, util = W - (W < 300 && innerWidth > 760 ? 16 : 36);
   const z1 = Math.min(1.35, util / 316, alto / 336), cerca = i => ({ x: NODOS[i].x, y: NODOS[i].y - 72, z: z1 }), todo = { x: 228, y: 196, z: Math.min(util / 580, alto / 536) };
   const K = [[0, todo], [.9, cerca(0)], [3.6, cerca(0)], [4.6, cerca(1)], [7.2, cerca(1)], [8.2, cerca(2)], [10.6, cerca(2)], [11.6, cerca(3)], [VUELVE - .4, cerca(3)], [VUELVE + .7, todo], [T, todo]];
   let i = 0; while (i < K.length - 2 && t >= K[i + 1][0]) i++;
@@ -85,7 +86,7 @@ function pintar(t) {
   const cor = [.3, ...LLEGA.slice(1).map(x => x - .3), VUELVE]; pasos.forEach((p, j) => p.style.setProperty('--v', (tr(t, cor[j], cor[j + 1]) * ap).toFixed(3)));
 }
 let ahora = 0, previo = 0, ve = false; const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches; if (quieto) ahora = VUELVE + 1;
-new ResizeObserver(() => { W = caja.clientWidth; H = caja.clientHeight; pintar(ahora); }).observe(caja);
+new ResizeObserver(() => { W = caja.clientWidth; H = caja.clientHeight; arr = Math.max(92, titulo.offsetTop + titulo.offsetHeight + 20); caja.style.setProperty('--arr', arr + 'px'); pintar(ahora); }).observe(caja);
 new IntersectionObserver(x => { const v = x[x.length - 1].isIntersecting; if (v && !ve && !quieto) ahora = 0; ve = v; }, { threshold: .35 }).observe(caja); // empieza desde el inicio cada vez que la tarjeta aparece
 requestAnimationFrame(function paso(x) { const dt = Math.min(.1, (x - previo) / 1000); previo = x; if (ve && !quieto) { ahora = (ahora + dt) % T; pintar(ahora); } requestAnimationFrame(paso); });
 

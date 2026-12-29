@@ -80,7 +80,7 @@ Lista completa de fuentes de datos en `../02-servicios/README.md`. Descripción 
 
 ### 4. Qué puedes lograr (ejemplos de lo que podemos hacer)
 
-**Desde la v1.15:** una sola fila de cinco tarjetas. En computador y tablet se desliza con flechas y nada asoma fuera del ancho del menú; la última, "Un pedido, de principio a fin", es una animación y ocupa el espacio de dos.
+**Desde la v1.15:** una sola fila de cinco tarjetas. En computador y tablet se desliza con flechas y nada asoma fuera del ancho del menú; la última, "Un pedido, de principio a fin", es una animación y desde la v1.15.1 mide lo mismo que las demás.
 
 **Desde la v1.14:** cada tarjeta muestra el problema y, con "¿Cómo lo arreglamos?", se transforma en la solución: Una sola fuente de verdad · Reportes que llegan solos · Facturas y pedidos sin digitar · Pregúntale a tus datos.
 
