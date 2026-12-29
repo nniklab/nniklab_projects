@@ -404,9 +404,8 @@ html { scroll-behavior: smooth; }
 @media (max-width: 760px) {
   .nk-tecs { padding: 56px 24px; gap: 20px; }
   .nk-tecs-cab { gap: 12px; }
-  .nk-tec-barra { grid-template-columns: minmax(0, 1fr); border-radius: 8px; overflow: hidden; }
+  .nk-tec-barra { grid-template-columns: minmax(0, 1fr); margin: 0 -24px; } /* de borde a borde de la pantalla */
   .nk-tec-texto { padding: 22px 20px 0; font-size: 18px; text-align: center; }
-  .nk-tec-ventana { -webkit-mask-image: linear-gradient(to right, transparent, #000 32px, #000 calc(100% - 32px), transparent); mask-image: linear-gradient(to right, transparent, #000 32px, #000 calc(100% - 32px), transparent); }
   .nk-tec { height: 96px; padding: 0 20px; }
   .nk-tec-cinta { animation-duration: 120s; } /* caben unos dos logos: pasa más rápido para que se vean más */
 }
@@ -463,18 +462,19 @@ html { scroll-behavior: smooth; }
   }
 }
 
-/* Computador: el recuadro de Tecnologías no tiene contorno; su fondo se difumina hasta perderse en el de la página */
-@media (min-width: 861px) {
-  .nk-tec-barra { position: relative; isolation: isolate; grid-template-columns: 268px minmax(0, 1fr); background: none; }
-  .nk-tec-texto { padding-left: 0; }
-  .nk-tec-barra::before {
-    content: ""; position: absolute; z-index: -1; inset: -16px 0; background: #1a1d22;
-    -webkit-mask-image: linear-gradient(to right, transparent, #000 18%, #000 82%, transparent), linear-gradient(to bottom, transparent, #000 38%, #000 62%, transparent);
-    mask-image: linear-gradient(to right, transparent, #000 18%, #000 82%, transparent), linear-gradient(to bottom, transparent, #000 38%, #000 62%, transparent);
-    -webkit-mask-composite: source-in; mask-composite: intersect;
-  }
-  .nk-tec-ventana:not(:focus-visible) {
-    -webkit-mask-image: linear-gradient(to right, transparent, #000 128px, #000 calc(100% - 128px), transparent);
-    mask-image: linear-gradient(to right, transparent, #000 128px, #000 calc(100% - 128px), transparent);
-  }
+/* El recuadro de Tecnologías no tiene contorno: su fondo se difumina hasta perderse en el de la página.
+   --lado: difuminado lateral del fondo · --orilla: tramo en que los logos aparecen y desaparecen */
+.nk-tec-barra { --lado: 18%; --orilla: 128px; position: relative; isolation: isolate; background: none; }
+.nk-tec-barra::before {
+  content: ""; position: absolute; z-index: -1; inset: -16px 0; background: #1a1d22;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--lado), #000 calc(100% - var(--lado)), transparent), linear-gradient(to bottom, transparent, #000 38%, #000 62%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 var(--lado), #000 calc(100% - var(--lado)), transparent), linear-gradient(to bottom, transparent, #000 38%, #000 62%, transparent);
+  -webkit-mask-composite: source-in; mask-composite: intersect;
 }
+.nk-tec-ventana:not(:focus-visible) {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--orilla), #000 calc(100% - var(--orilla)), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 var(--orilla), #000 calc(100% - var(--orilla)), transparent);
+}
+@media (min-width: 761px) { .nk-tec-barra { grid-template-columns: 268px minmax(0, 1fr); } .nk-tec-texto { padding-left: 0; } }
+@media (max-width: 760px) { .nk-tec-barra { --lado: 24%; --orilla: 72px; } }
+@media (prefers-reduced-motion: reduce) { .nk-tec-ventana:not(:focus-visible) { -webkit-mask-image: none; mask-image: none; } }
