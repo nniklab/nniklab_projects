@@ -11,6 +11,7 @@ Definida el 2026-10-17. Reemplaza a los borradores de landing anteriores (elimin
 - Etiquetas de sección: en JetBrains Mono, lima, con una sola barra al inicio, como una ruta web: `/lo_que_te_frena`, `/lo_que_hacemos`, `/qué_puedes_lograr`, `/cómo_trabajamos`, `/tecnologías`, `/conoce_a_nuestro_equipo`. Tamaño: 16 px en escritorio y 18 px en celular (clase `.nk-etiqueta`); en celular deben caber en una línea de 342 px, así que conviene que no pasen de unos 28 caracteres. Unificadas el 2026-10-19 (antes mezclaban `//` y `/`).
 - **Orden de las secciones (desde la v1.3):** portada → lo que te frena → servicios → qué puedes lograr → cómo trabajamos → tecnologías → conoce a nuestro equipo → cierre. Cada sección responde la pregunta que deja la anterior: qué hacemos, qué puedes lograr con eso, cómo lo hacemos, con qué y quiénes.
 - **Fondos que se alternan (desde la v1.3):** grafito (#111418) y gris superficie (#1a1d22), sin dos secciones seguidas con el mismo fondo: portada grafito · lo que te frena gris · servicios grafito · qué puedes lograr gris · cómo trabajamos clara (blanco hueso) · tecnologías grafito · equipo gris · cierre grafito. La portada y "Cómo trabajamos" no cambian. Las tarjetas sobre fondo gris van en grafito, y al revés.
+- **Un solo fondo oscuro (computador desde la v1.13, celular desde la v1.14; reemplaza los fondos alternados):** #111418 en computador y #121416 en celular, el de la portada. Las tarjetas van un tono más claras (#1a1d22). Lo único claro es la solución de cada tarjeta en "Qué puedes lograr".
 - **Carruseles en celular (desde la v1.3):** lo que te frena, servicios, qué puedes lograr, cómo trabajamos y tecnologías. En escritorio siguen como grilla. En celular se ve una tarjeta y asoma la siguiente; avanza sola (5 s; 6 s en cómo trabajamos; 7 s en servicios, que tiene más texto), con flechas ← → de 44 px, indicadores con barra de tiempo y deslizamiento con el dedo. Se pausa mientras el usuario toca, solo avanza con la sección en pantalla y no avanza solo si el sistema pide reducir el movimiento. Mismo código para todos (`.nk-carrusel` en `nniklab.js`); el tiempo va en `data-duracion`. Desde la v1.4, en celular las tarjetas de los carruseles usan menos relleno y títulos un poco más chicos para que sean más bajas (a 390 px: lo que hacemos 482 px, lo que te frena 380, cómo trabajamos 348, tecnologías 318, qué puedes lograr 274).
 
 ## Recorrido del visitante
@@ -78,6 +79,8 @@ Lista completa de fuentes de datos en `../02-servicios/README.md`. Descripción 
 | **IA** | Agentes que gestionan información y trabajan dentro de las automatizaciones | Procesos que leen documentos, responden consultas y toman decisiones simples |
 
 ### 4. Qué puedes lograr (ejemplos de lo que podemos hacer)
+
+**Desde la v1.14:** cada tarjeta muestra el problema y, con "¿Cómo lo arreglamos?", se transforma en la solución: Una sola fuente de verdad · Reportes que llegan solos · Facturas y pedidos sin digitar · Pregúntale a tus datos.
 
 Todavía no hay casos de clientes: se muestran **procesos de ejemplo** que se pueden resolver con los servicios, presentados como ejemplos (no como casos reales). Cuando haya casos reales, esta sección pasa a llamarse "Casos".
 

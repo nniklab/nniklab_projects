@@ -35,7 +35,7 @@ html { scroll-behavior: smooth; }
 /* Botones y enlaces */
 .nk-btn-primario, .nk-btn-secundario, .eq-li, .nk-menu-btn { transition: background-color .2s ease, border-color .2s ease, color .2s ease, transform .16s cubic-bezier(.23, 1, .32, 1); }
 /* Respuesta al presionar: el botón se hunde un poco */
-.nk-btn-primario:active, .nk-btn-secundario:active, .eq-li:active, .nk-menu-btn:active { transform: scale(.97); }
+.nk-btn-primario:active, .nk-btn-secundario:active, .nk-exp:active, .nk-menu-btn:active { transform: scale(.97); }
 .nk-nav a { transition: color .2s ease; }
 .nk-nav a:not(.nk-nav-cta):hover { color: #f4f4f2 !important; }
 .nk-link:hover { color: #d8ff52 !important; }
@@ -147,10 +147,6 @@ html { scroll-behavior: smooth; }
   .nk-carrusel-punto.nk-activo span::after { content: ""; position: absolute; inset: 0; background: #c6f432; transform-origin: left; animation: nk-llena var(--nk-dur, 5s) linear both; }
   .nk-carrusel-pausa .nk-carrusel-punto.nk-activo span::after { animation-play-state: paused; }
   .nk-carrusel-quieto .nk-carrusel-punto.nk-activo span::after { animation: none; transform: none; }
-  .nk-carrusel-claro .nk-carrusel-flecha { color: #5e7a0e; border-color: #c9ccc4; }
-  .nk-carrusel-claro .nk-carrusel-flecha:hover, .nk-carrusel-claro .nk-carrusel-flecha:focus-visible { border-color: #5e7a0e; }
-  .nk-carrusel-claro .nk-carrusel-punto span { background: #c9ccc4; }
-  .nk-carrusel-claro .nk-carrusel-punto.nk-activo span::after { background: #5e7a0e; }
   .nk-nav { padding: 12px 16px !important; gap: 12px !important; }
   .nk-nav img { height: 22px !important; }
   .nk-nav-acciones { gap: 8px !important; }
@@ -414,7 +410,6 @@ html { scroll-behavior: smooth; }
   .nk-tec { height: 96px; padding: 0 20px; }
   .nk-tec-cinta { animation-duration: 120s; } /* caben unos dos logos: pasa más rápido para que se vean más */
 }
-@media (max-width: 860px) { .nk-tec-otra { color: #4b5563; } .nk-tec-otra a { color: #5e7a0e; } } /* fondo claro */
 /* Sin animaciones: todos los logos quietos, en filas */
 @media (prefers-reduced-motion: reduce) {
   .nk-tec-ventana { -webkit-mask-image: none; mask-image: none; }
@@ -424,27 +419,25 @@ html { scroll-behavior: smooth; }
   .nk-tec { height: 64px; }
 }
 
-/* Computador: todas las secciones con el fondo de la portada; las tarjetas, un tono más claro */
-@media (min-width: 861px) {
-  #que-puedes-lograr, #como-trabajamos, #equipo { background: #111418 !important; }
+/* Todas las secciones con el fondo de la portada; las tarjetas, un tono más claro (en celular el fondo lo pone movil.css) */
+#que-puedes-lograr, #como-trabajamos, #equipo { background: #111418 !important; }
 
-  /* Cómo trabajamos, de clara a oscura */
-  #como-trabajamos { --paso: #c6f432; color: #f4f4f2 !important; }
-  #como-trabajamos .nk-etiqueta { color: #c6f432 !important; }
-  #como-trabajamos [style*="color: #4b5563"] { color: #9ca3af !important; }
-  .nk-card-claro { background: #1a1d22 !important; border-color: #2e333b !important; }
-  .nk-card-claro:hover { border-color: #c6f432 !important; }
-  .nk-card-claro [style*="color: #111418"] { color: #f4f4f2 !important; }
-  .nk-card-claro [style*="solid #e3e4e0"] { border-color: #2e333b !important; }
-  .nk-ct-prev { background: #111418; border-color: #2e333b; color: #9ca3af; }
-  .nk-ct-fila > span:nth-child(2) { color: #f4f4f2; }
-  .nk-ct-nodo { border-color: #c6f432; }
-  .nk-ct-chip:not(.nk-alta) { background: #2e333b; color: #d3d7dd; }
-  .nk-ct-arq span { background: #1a1d22; border-color: #3a4049; color: #f4f4f2; }
-  .nk-ct-arq i { color: #c6f432; }
-  .nk-ct-gantt b:not(.nk-t2, .nk-t3) { background: #6d8a17; }
-  .nk-ct-ok, .nk-ct-listo { background: #c6f432; color: #111418; }
-}
+/* Cómo trabajamos, de clara a oscura */
+#como-trabajamos { --paso: #c6f432; color: #f4f4f2 !important; }
+#como-trabajamos .nk-etiqueta { color: #c6f432 !important; }
+#como-trabajamos [style*="color: #4b5563"] { color: #9ca3af !important; }
+.nk-card-claro { background: #1a1d22 !important; border-color: #2e333b !important; }
+.nk-card-claro:hover { border-color: #c6f432 !important; }
+.nk-card-claro [style*="color: #111418"] { color: #f4f4f2 !important; }
+.nk-card-claro [style*="solid #e3e4e0"] { border-color: #2e333b !important; }
+.nk-ct-prev { background: #111418; border-color: #2e333b; color: #9ca3af; }
+.nk-ct-fila > span:nth-child(2) { color: #f4f4f2; }
+.nk-ct-nodo { border-color: #c6f432; }
+.nk-ct-chip:not(.nk-alta) { background: #2e333b; color: #d3d7dd; }
+.nk-ct-arq span { background: #1a1d22; border-color: #3a4049; color: #f4f4f2; }
+.nk-ct-arq i { color: #c6f432; }
+.nk-ct-gantt b:not(.nk-t2, .nk-t3) { background: #6d8a17; }
+.nk-ct-ok, .nk-ct-listo { background: #c6f432; color: #111418; }
 
 /* Computador: títulos y contenido aparecen al bajar, ligados al scroll.
    Terminan cuando el bloque ha subido 38 % de la pantalla. La portada y el cierre van sin este efecto;
@@ -464,9 +457,9 @@ html { scroll-behavior: smooth; }
     .nk-svc .nk-carrusel-riel > article:nth-child(2) { animation-range: entry 4vh entry 42vh; }
     .nk-svc .nk-carrusel-riel > article:nth-child(3) { animation-range: entry 8vh entry 46vh; }
     /* En pantallas anchas, las tarjetas de una misma fila entran una tras otra */
-    #que-puedes-lograr .par:nth-child(even), .nk-ct-riel > li:nth-child(2) { animation-range: entry 4vh entry 42vh; }
-    .nk-ct-riel > li:nth-child(3) { animation-range: entry 8vh entry 46vh; }
-    .nk-ct-riel > li:nth-child(4) { animation-range: entry 12vh entry 50vh; }
+    #que-puedes-lograr .par:nth-child(2), .nk-ct-riel > li:nth-child(2) { animation-range: entry 4vh entry 42vh; }
+    #que-puedes-lograr .par:nth-child(3), .nk-ct-riel > li:nth-child(3) { animation-range: entry 8vh entry 46vh; }
+    #que-puedes-lograr .par:nth-child(4), .nk-ct-riel > li:nth-child(4) { animation-range: entry 12vh entry 50vh; }
   }
 }
 

@@ -7,7 +7,7 @@
 .pv-btn { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-height: 52px; text-decoration: none; font-size: 16px; white-space: nowrap; }
 .pv-btn-1 { background: #c6f432; color: #111418; font-weight: 600; }
 .pv-btn-2 { border: 1px solid #6b7280; color: #f4f4f2; font-weight: 500; }
-.pv-ico { display: none; } /* solo en celular (claro-movil.css) */
+.pv-ico { display: none; } /* solo en celular (movil.css) */
 .pv { display: block; width: 100%; height: 100%; object-fit: cover; }
 .pv-pausa:not([hidden]) { position: absolute; z-index: 2; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 1px solid #6b7280; border-radius: 0; background: #111418; color: #f4f4f2; cursor: pointer; }
 
@@ -60,6 +60,60 @@
   .par-sol h3 { font-size: 19px; } .par-sol p { font-size: 15px; margin-top: 3px; }
 }
 
+/* La tarjeta muestra el problema sobre su foto y, con "¿Cómo lo arreglamos?", cambia a la solución en modo claro.
+   La clase .par-activo la pone nniklab.js: sin JavaScript se ven problema y solución juntos, como antes */
+.par-btn, .par-clara { display: none; }
+.par-activo { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.par-activo .par { position: relative; grid-template-columns: minmax(0, 1fr); min-height: 500px; }
+.par-activo .par > * { grid-area: 1 / 1; }
+.par-activo .par-sol { display: none; }
+.par-activo .par-foto > div:last-child { padding: 20px 20px 88px !important; }
+.par-activo .par-foto > div:last-child p { font-size: 20px !important; line-height: 1.35 !important; text-wrap: balance; }
+
+.nk-root .par-riel:not(.par-activo) .par-btn { display: none; }
+.nk-root .par-activo .par-btn { --m: 5px; --caja: 38px; gap: 6px; align-self: end; display: flex; min-height: 50px; margin: 20px; padding-left: 14px; border: 1px solid #6b7280; background: #1e2022; color: #f4f4f2; font: 600 15px Inter, Arial, sans-serif; text-align: left; cursor: pointer; }
+@media (max-width: 359px), (min-width: 1181px) and (max-width: 1279px) { .nk-root .par-activo .par-btn { padding-left: 12px; font-size: 14px; } }
+@media (max-width: 359px) { .nk-root .par-activo .par-btn { font-size: 13.5px; } }
+.par-btn:focus-visible { outline: 2px solid #c6f432; outline-offset: 3px; }
+
+.par-activo .par-clara { position: relative; display: flex; flex-direction: column; box-sizing: border-box; padding: 20px; background: #f4f4f2; color: #111418; clip-path: circle(0 at calc(100% - 44px) calc(100% - 44px)); transition: clip-path .38s cubic-bezier(.4, 0, .2, 1); }
+.par-abierta .par-clara { clip-path: circle(150% at calc(100% - 44px) calc(100% - 44px)); transition: clip-path .62s cubic-bezier(.22, .8, .3, 1); }
+.par-activo .par-abierta { background: #f4f4f2; }
+.par-clara h3 { margin: 24px 0 0; font: 700 30px/1.08 'Space Grotesk', Arial, sans-serif; letter-spacing: -1px; text-wrap: balance; }
+.par-clara h3:focus { outline: none; }
+.par-tx { margin: 14px 0 0; color: #4b5563; font-size: 16px; line-height: 1.45; }
+.nk-root .par-volver { --m: 5px; --caja: 38px; margin-top: auto; align-self: stretch; min-height: 50px; border: 1px solid #b9bdb4; background: transparent; color: #111418; font: 600 15px Inter, Arial, sans-serif; cursor: pointer; }
+.par-volver:focus-visible { outline: 2px solid #111418; outline-offset: 4px; }
+
+.par-ven { height: 180px; box-sizing: border-box; padding: 16px 16px 0; overflow: hidden; border: 1px solid #d9dbd6; border-radius: 6px; background: #ffffff; display: flex; flex-direction: column; gap: 9px; font: 12px/1.4 'JetBrains Mono', Consolas, monospace; }
+.par-ven p { margin: 0; display: flex; align-items: center; gap: 8px; }
+.par-ven p > svg { box-sizing: border-box; width: 16px; height: 16px; padding: 2px; background: #c6f432; }
+.par-ven .par-gris { color: #4b5563; }
+.par-ven .par-ok { margin: auto -16px 0; padding: 10px 16px; background: #c6f432; font-weight: 600; }
+.par-ven .par-chat { align-self: flex-start; padding: 7px 9px; border-radius: 6px; background: #e3e4e0; }
+.par-hojas { display: flex; gap: 6px; }
+.par-hojas i { width: 18px; height: 24px; background: #111418; }
+.par-barra { height: 8px; background: #e3e4e0; }
+.par-barra i { display: block; height: 100%; background: #111418; transform-origin: left; }
+.par-cols { display: flex; align-items: flex-end; gap: 6px; height: 48px; }
+.par-cols i { flex: 1; height: 40%; background: #c9ccc4; transform-origin: bottom; }
+.par-cols i:nth-child(2) { height: 55%; } .par-cols i:nth-child(3) { height: 48%; } .par-cols i:nth-child(4) { height: 68%; }
+.par-cols i:nth-child(5) { height: 74%; } .par-cols i:nth-child(6) { height: 100%; background: #111418; }
+@media (min-width: 761px) and (max-width: 1180px) { .par-activo { grid-template-columns: repeat(2, minmax(0, 1fr)); } .par-activo .par { min-height: 460px; } }
+@media (prefers-reduced-motion: no-preference) {
+  .par-abierta .par-clara > :is(h3, .par-tx, .par-volver) { animation: par-sube .45s .18s cubic-bezier(.2, .7, .2, 1) both; }
+  .par-abierta .par-clara > .par-tx { animation-delay: .25s; }
+  .par-abierta .par-clara > .par-volver { animation-delay: .32s; }
+  .par-abierta .par-ven > * { animation: par-sube .4s .3s ease-out both; }
+  .par-abierta .par-ven > :nth-child(2) { animation-delay: .4s; } .par-abierta .par-ven > :nth-child(3) { animation-delay: .5s; } .par-abierta .par-ven > .par-ok { animation-delay: .7s; }
+  .par-abierta .par-barra i { animation: par-llena .7s .5s ease-out both; }
+  .par-abierta .par-cols i { animation: par-crece .5s .45s ease-out both; }
+}
+@media (prefers-reduced-motion: reduce) { .par-activo .par-clara { transition: none; } }
+@keyframes par-sube { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes par-llena { from { transform: scaleX(0); } to { transform: none; } }
+@keyframes par-crece { from { transform: scaleY(0); } to { transform: none; } }
+
 /* Cierre: agendar por correo o escribir por WhatsApp */
 .nk-cierre-botones { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
 .nk-btn-wa { border: 1px solid #6b7280; background: #1a1d22; color: #f4f4f2; font-size: 18px; font-weight: 600; text-decoration: none; }
@@ -91,6 +145,10 @@
 .nk-root .nk-exp:is(:active, .nk-tocado)::before { background: var(--llena); clip-path: inset(1px round var(--r, 0px)); }
 .nk-root .nk-exp:is(:active, .nk-tocado) > * { color: var(--tinta); }
 .nk-root .nk-exp-osc:is(:active, .nk-tocado) { border-color: #c6f432; }
+/* nk-exp-izq: el cuadro va a la izquierda (volver) */
+.nk-root .nk-exp-izq { padding: 0 22px 0 var(--m); }
+.nk-root .nk-exp-izq::before { clip-path: inset(var(--m) calc(100% - var(--m) - var(--caja)) var(--m) var(--m) round var(--r, 0px)); }
+.nk-exp-izq .nk-exp-caja { margin-left: 0; }
 @media (hover: hover) and (pointer: fine) {
   .nk-root .nk-exp:hover { color: var(--tinta) !important; }
   .nk-root .nk-exp:hover::before { background: var(--llena); clip-path: inset(1px round var(--r, 0px)); }
@@ -117,7 +175,21 @@
   .nk-root :is(.nk-btn-correo, .nk-btn-wa)::before { clip-path: inset(0 0 0 100%); }
   :is(.nk-btn-correo, .nk-btn-wa) .nk-exp-caja { display: none; }
 }
-@media (prefers-reduced-motion: reduce) { .nk-root .nk-exp::before { transition: none; } }
+/* Botones sin cuadro (pestañas, flechas de carrusel, menú, pausa): el mismo relleno verde entra desde el borde */
+.nk-barre { position: relative; isolation: isolate; -webkit-tap-highlight-color: transparent; }
+.nk-barre::before { content: ""; position: absolute; z-index: -1; inset: 0; border-radius: inherit; background: #c6f432; clip-path: inset(0 0 0 100%); transition: clip-path .28s cubic-bezier(.23, 1, .32, 1); }
+.nk-carrusel-ant::before { clip-path: inset(0 100% 0 0); }
+.nk-root .nk-barre:is(:active, .nk-tocado) { color: #111418 !important; border-color: #c6f432 !important; }
+.nk-root .nk-barre:is(:active, .nk-tocado)::before { clip-path: inset(0); }
+.nk-root .nk-menu-btn:is(:active, .nk-tocado) span, .nk-root .nk-menu-btn:is(:active, .nk-tocado)::after { background: #111418; }
+@media (hover: hover) and (pointer: fine) {
+  .nk-root .nk-barre:hover { color: #111418 !important; border-color: #c6f432 !important; }
+  .nk-root .nk-barre:hover::before { clip-path: inset(0); }
+  .nk-root .nk-menu-btn:hover span, .nk-root .nk-menu-btn:hover::after { background: #111418; }
+}
+/* En celular la pausa es un área invisible sobre la animación: sin relleno */
+@media (max-width: 860px) { .pv-pausa.nk-barre::before { display: none; } }
+@media (prefers-reduced-motion: reduce) { .nk-root .nk-exp::before, .nk-barre::before { transition: none; } }
 
 /* Lo que hacemos: idea en una frase y lista de lo que recibe el cliente */
 .nk-svc-texto { display: flex; flex-direction: column; gap: 16px; }

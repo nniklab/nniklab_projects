@@ -1,4 +1,4 @@
-/* Celular: un solo "Agenda una reunión" a la vista. El del encabezado aparece cuando salen de pantalla el de la portada y el del cierre (estilos en claro-movil.css) */
+/* Celular: un solo "Agenda una reunión" a la vista. El del encabezado aparece cuando salen de pantalla el de la portada y el del cierre (estilos en movil.css) */
 (function () {
   'use strict';
   var cta = document.querySelector('.nk-nav-cta');

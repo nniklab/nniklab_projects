@@ -25,15 +25,22 @@
     });
   }
 
-  // Botones con flecha: un toque corto en celular deja ver el efecto completo
-  Array.prototype.forEach.call(document.querySelectorAll('.nk-exp'), function (b) {
-    var fin = null;
-    function quitar() { clearTimeout(fin); fin = setTimeout(function () { b.classList.remove('nk-tocado'); }, 350); }
-    b.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse') { clearTimeout(fin); b.classList.add('nk-tocado'); } });
-    b.addEventListener('pointerup', quitar);
-    b.addEventListener('pointercancel', quitar);
-    b.addEventListener('pointerleave', quitar);
+  // Botones: un toque corto en celular deja ver el efecto completo
+  var tocado = null;
+  function soltarBoton() {
+    var b = tocado;
+    tocado = null;
+    if (b) setTimeout(function () { if (b !== tocado) b.classList.remove('nk-tocado'); }, 350);
+  }
+  document.addEventListener('pointerdown', function (e) {
+    var b = e.pointerType !== 'mouse' && e.target.closest('.nk-exp, .nk-barre');
+    if (!b) return;
+    soltarBoton();
+    tocado = b;
+    b.classList.add('nk-tocado');
   });
+  document.addEventListener('pointerup', soltarBoton);
+  document.addEventListener('pointercancel', soltarBoton);
 
   // Halo lima que sigue el mouse en la portada
   var reduceMovimiento = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -67,7 +74,7 @@
     var actual = 0, reloj = null, asentar = null, visible = false, tocando = false, detenido = false;
     // Botón de pausa: detiene el avance solo; también se detiene cuando la persona elige una tarjeta
     var pausa = document.createElement('button');
-    pausa.type = 'button'; pausa.className = 'nk-carrusel-flecha nk-carrusel-pausar';
+    pausa.type = 'button'; pausa.className = 'nk-barre nk-carrusel-flecha nk-carrusel-pausar';
     pausa.innerHTML = '<svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path></path></svg>';
     if (sig && !quieto.matches) sig.parentNode.insertBefore(pausa, sig);
     function detener(si) {
@@ -120,6 +127,8 @@
     window.addEventListener('touchend', soltar);
     function alternar() { detener(!detenido); programar(); }
     pausa.addEventListener('click', alternar);
+    function frenar() { detener(true); programar(); }
+    riel.addEventListener('nk-frenar', frenar); // la persona abrió una tarjeta
     if (ant) ant.addEventListener('click', anterior);
     if (sig) sig.addEventListener('click', siguiente);
     document.addEventListener('visibilitychange', programar);
@@ -135,6 +144,7 @@
       pausa.remove();
       puntos.forEach(function (p, j) { p.removeEventListener('click', clics[j]); });
       riel.removeEventListener('scroll', alDesplazar);
+      riel.removeEventListener('nk-frenar', frenar);
       riel.removeEventListener('pointerdown', tocar);
       riel.removeEventListener('touchstart', tocar);
       window.removeEventListener('pointerup', soltar);
@@ -159,4 +169,39 @@
   v.addEventListener('click', function () {
     if (window.matchMedia('(hover: none)').matches) v.classList.toggle('nk-quieta');
   });
+})();
+
+/* Qué puedes lograr: "¿Cómo lo arreglamos?" cambia la tarjeta a la solución. Solo una abierta a la vez */
+(function () {
+  'use strict';
+  var riel = document.querySelector('.par-riel');
+  if (!riel) return;
+  var tarjetas = Array.prototype.slice.call(riel.querySelectorAll('.par'));
+
+  function poner(t, abierta) {
+    var boton = t.querySelector('.par-btn');
+    t.classList.toggle('par-abierta', abierta);
+    boton.setAttribute('aria-expanded', abierta);
+    boton.inert = abierta;
+    t.querySelector('.par-foto').inert = abierta;
+    t.querySelector('.par-clara').inert = !abierta;
+  }
+  function cerrar(t) {
+    poner(t, false);
+    t.querySelector('.par-btn').focus({ preventScroll: true });
+  }
+
+  tarjetas.forEach(function (t) {
+    poner(t, false);
+    t.querySelector('.par-btn').addEventListener('click', function () {
+      tarjetas.forEach(function (o) { poner(o, o === t); });
+      riel.dispatchEvent(new CustomEvent('nk-frenar')); // en celular, el carrusel deja de avanzar solo
+      t.querySelector('.par-clara h3').focus({ preventScroll: true });
+    });
+    t.querySelector('.par-volver').addEventListener('click', function () { cerrar(t); });
+    t.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && t.classList.contains('par-abierta')) cerrar(t);
+    });
+  });
+  riel.classList.add('par-activo');
 })();

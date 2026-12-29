@@ -1,9 +1,12 @@
-/* Celular en claro: la portada es oscura completa; desde "Qué puedes lograr" la página usa el hueso de la marca y vuelve a oscuro en el cierre */
+/* Celular: toda la página en oscuro, con el mismo fondo de la portada (--fondo) */
 @media (max-width: 860px) {
-  header + main { background: #f4f4f2; }
+  :root { --fondo: #121416; }
+  body, .nk-root, #servicios, #que-puedes-lograr, #como-trabajamos, #equipo, #contacto { background: var(--fondo) !important; }
+  /* Fondo continuo: sin líneas entre secciones */
+  main > section { border-color: transparent !important; }
 
   /* 1. Portada: título y texto arriba, animación centrada en el espacio libre y botones abajo, todo sobre el mismo fondo */
-  .pv-zona { border-bottom: 0; background: #121416; }
+  .pv-zona { border-bottom: 0; background: var(--fondo); }
   .pv-contenido { justify-content: flex-start; gap: 0; padding: clamp(18px, 3.2vh, 28px) 24px 24px; }
   .pv-titulo { order: 1; }
   .pv-frase { order: 2; margin-top: 12px; font-size: clamp(15px, 4.3vw, 17px); line-height: 1.45; color: #c9ced6; }
@@ -23,48 +26,24 @@
   .pv-ico { display: block; flex: 0 0 auto; }
   .pv-btn-2 { min-height: 50px; background: #1e2022; border-color: #36393d; color: #f4f4f2; font-weight: 600; }
 
-  /* 2. Secciones en claro. Lo que va dentro de una tarjeta conserva sus colores para fondo oscuro */
-  #que-puedes-lograr, #servicios, #equipo { background: #f4f4f2 !important; }
-  #que-puedes-lograr, #servicios, #tecnologias, #equipo { color: #111418; border-color: #d9dbd6 !important; }
-  #como-trabajamos { border-bottom: 1px solid #d9dbd6; }
-  main [style*="; color: #c6f432"]:not(.nk-card *, .nk-card-claro *, #contacto *), #equipo [style^="color: #c6f432"] { color: #5e7a0e !important; }
-  main [style*="color: #9ca3af"]:not(.nk-card *, .nk-card-claro *, #contacto *) { color: #4b5563 !important; }
-  #equipo [style*="color: #f4f4f2"] { color: #111418 !important; }
-  #equipo [style*="solid #2e333b"] { border-color: #e3e4e0 !important; }
-  #equipo .nk-link:hover { color: #5e7a0e !important; }
-
-  /* 3. Tarjetas en grafito */
-  .nk-card, .nk-card-claro { background: #1a1d22 !important; border-color: #1a1d22 !important; color: #f4f4f2; box-shadow: 0 10px 18px -8px rgba(17, 20, 24, .45); }
+  /* 2. Tarjetas: un tono más claras que el fondo, con un borde apenas visible */
+  .nk-card, .nk-card-claro { background: #1a1d22 !important; border-color: #282c33 !important; color: #f4f4f2; }
   .nk-carrusel-riel { padding-bottom: 28px !important; }
   .nk-carrusel-controles { margin-top: 0; }
-  /* Cómo trabajamos: textos y vistas previas para fondo oscuro */
-  .nk-card-claro [style*="color: #111418"] { color: #f4f4f2 !important; }
-  .nk-card-claro [style*="color: #4b5563"] { color: #9ca3af !important; }
-  .nk-card-claro [style*="solid #e3e4e0"] { border-color: #2e333b !important; }
   .nk-ct-paso { background: #c6f432 !important; }
-  .nk-ct-prev { background: #111418; border-color: #2e333b; color: #9ca3af; }
-  .nk-ct-fila > span:nth-child(2) { color: #f4f4f2; }
-  .nk-ct-nodo { border-color: #c6f432; }
-  .nk-ct-chip:not(.nk-alta) { background: #2e333b; color: #d3d7dd; }
-  .nk-ct-arq span { background: #1a1d22; border-color: #3a4049; color: #f4f4f2; }
-  .nk-ct-arq i { color: #c6f432; }
-  .nk-ct-gantt b:not(.nk-t2, .nk-t3) { background: #6d8a17; }
-  .nk-ct-ok, .nk-ct-listo { background: #c6f432; color: #111418; }
 
-  /* Controles de los carruseles: flechas grafito y una barra por tarjeta que se llena con el avance */
+  /* Controles de los carruseles: flechas en gris oscuro y una barra por tarjeta que se llena con el avance */
   .nk-carrusel-controles { gap: 14px !important; }
-  .nk-carrusel .nk-carrusel-flecha { width: 48px; height: 48px; flex-basis: 48px; background: #111418; border: 0; color: #c6f432; box-shadow: 0 8px 14px -8px rgba(17, 20, 24, .55); transition: background-color .15s ease, color .15s ease, transform .15s ease; }
+  .nk-carrusel .nk-carrusel-flecha { width: 48px; height: 48px; flex-basis: 48px; background: #1e2022; border: 1px solid #36393d; color: #c6f432; transition: background-color .15s ease, color .15s ease, transform .15s ease; }
   .nk-carrusel .nk-carrusel-flecha svg { width: 22px; height: 22px; stroke-width: 2; }
-  .nk-carrusel .nk-carrusel-flecha:active { background: #c6f432; color: #111418; transform: scale(.94); }
+  .nk-carrusel .nk-carrusel-flecha:active { transform: scale(.97); }
   .nk-carrusel .nk-carrusel-puntos { flex: 1 1 auto; gap: 0; }
   .nk-carrusel .nk-carrusel-punto { flex: 1 1 0; width: auto; height: 48px; padding: 0 3px; }
-  .nk-carrusel .nk-carrusel-punto span, .nk-carrusel .nk-carrusel-punto.nk-activo span { width: 100%; height: 6px; border-radius: 3px; background: #c4c8be; }
-  .nk-carrusel .nk-carrusel-punto.nk-activo span { background: #8f958a; }
-  .nk-carrusel .nk-carrusel-punto.nk-activo span::after { background: #111418; border-radius: 3px; }
-  main section:not(#contacto) :is(a, button):focus-visible { outline-color: #5e7a0e; }
+  .nk-carrusel .nk-carrusel-punto span, .nk-carrusel .nk-carrusel-punto.nk-activo span { width: 100%; height: 6px; border-radius: 3px; background: #2e333b; }
+  .nk-carrusel .nk-carrusel-punto.nk-activo span { background: #4a515c; }
+  .nk-carrusel .nk-carrusel-punto.nk-activo span::after { background: #c6f432; border-radius: 3px; }
 
   /* Cierre y pie en grafito liso, sin resplandor; sin el título grande, la invitación pasa a ser el mensaje principal */
-  #equipo { border-bottom: 0 !important; }
   #contacto > div[style*="radial-gradient"] { display: none; }
   #contacto h2 { display: none; }
   #contacto .nk-cierre-contenido { gap: 28px !important; }
@@ -77,7 +56,7 @@
 }
 /* Encabezado: grafito sólido siempre, menú a la derecha y un solo "Agenda una reunión" a la vista (cta-celular.js) */
 @media (max-width: 860px) {
-  .nk-root > header { background: #121416 !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+  .nk-root > header { background: var(--fondo) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
   /* Menú con tres líneas que se convierten en una X al abrir */
   .nk-menu-btn { order: 2; gap: 4px; background: #1e2022; border-color: #36393d; }
   .nk-menu-btn::after { content: ""; order: 1; width: 18px; height: 2px; background: #f4f4f2; }
@@ -96,15 +75,14 @@
 .eq { display: none; }
 @media (max-width: 860px) {
   #equipo>div>div:nth-child(2){display:none!important}
-  .eq{display:block;overflow:hidden;border-radius:8px;background:#1a1d22;color:#f4f4f2;box-shadow:0 10px 18px -8px rgba(17,20,24,.45)}
+  .eq{display:block;overflow:hidden;border-radius:8px;background:#1a1d22;color:#f4f4f2;box-shadow:0 0 0 1px #282c33}
   .eq p,.eq dl,.eq dd,.eq ul,.eq h2{margin:0;padding:0}
   .eq-nom{font:700 28px/1.15 'Space Grotesk',Arial,sans-serif;letter-spacing:-.02em}
   .eq-tit{margin-top:4px!important;font-size:15px;line-height:1.4;color:#c6f432}
   .eq-cuerpo{padding:20px;display:flex;flex-direction:column;gap:18px}
   .eq-frase{font:500 18px/1.4 'Space Grotesk',Arial,sans-serif;color:#d3d7dd}
   .eq b{font-weight:700;color:#c6f432}
-  .eq-li{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;border:1px solid #6b7280;border-radius:8px;background:#111418;color:#f4f4f2;font-size:16px;font-weight:600;text-decoration:none}
-  .eq-li span{color:#c6f432}
+  .nk-root .eq-li{--m:6px;--caja:38px;gap:8px;display:flex;min-height:52px;padding-left:18px;border:1px solid #6b7280;background:#111418;color:#f4f4f2;font-size:16px;font-weight:600;text-decoration:none}
   #equipo .eq-li:focus-visible{outline-color:#c6f432}
   .eq-foto{position:relative;aspect-ratio:1/1.05;background:#2e333b;display:flex;align-items:flex-end;justify-content:center}
   .eq-foto svg{width:84%;margin-bottom:22%;fill:#4a515c}
@@ -137,6 +115,12 @@
   .par-sol h3 { font-size: 18px; }
   .par-sol p { font-size: 14.5px; line-height: 1.4; margin-top: 2px; }
 
+  .par-activo .par-foto > div:last-child { padding: 18px 18px 88px !important; gap: 8px !important; }
+  .nk-root .par-activo .par-btn { margin: 18px; border-color: #36393d; }
+  .par-activo .par-clara { padding: 18px; }
+  .par-clara h3 { margin-top: 22px; font-size: 28px; }
+  .par-tx { margin-top: 12px; }
+
   /* Cómo trabajamos: menos aire entre número, título y entregable */
   #como-trabajamos > div > div:first-child { gap: 12px !important; }
   #como-trabajamos .nk-carrusel-riel > li { padding: 18px 18px 16px !important; gap: 8px !important; }
@@ -164,10 +148,10 @@
   #servicios .nk-carrusel-riel ul { gap: calc(5px + var(--k) * .03) !important; font-size: 14px !important; line-height: 1.35; }
   #servicios .nk-carrusel-riel .nk-svc-logro { padding-top: 7px !important; font-size: 14px !important; line-height: 1.35; }
 
-  .nk-fichas { position: sticky; bottom: 0; z-index: 3; display: flex; gap: 6px; margin: 0 -24px; padding: 10px 24px 12px; background: #f4f4f2; }
-  .nk-ficha { flex: 1 1 auto; min-height: 44px; padding: 0 4px; border: 1px solid #b9bdb4; border-radius: 8px; background: transparent; color: #374151; font: 500 14px Inter, Arial, sans-serif; letter-spacing: -.01em; white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background-color .2s ease, color .2s ease, border-color .2s ease, transform .16s cubic-bezier(.23, 1, .32, 1); }
-  .nk-ficha[aria-current="true"] { background: #111418; border-color: #111418; color: #c6f432; font-weight: 600; }
+  .nk-fichas { position: sticky; bottom: 0; z-index: 3; display: flex; gap: 6px; margin: 0 -24px; padding: 10px 24px 12px; background: var(--fondo); }
+  .nk-ficha { flex: 1 1 auto; min-height: 44px; padding: 0 4px; border: 1px solid #36393d; border-radius: 8px; background: #1a1d22; color: #d3d7dd; font: 500 14px Inter, Arial, sans-serif; letter-spacing: -.01em; white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background-color .2s ease, color .2s ease, border-color .2s ease, transform .16s cubic-bezier(.23, 1, .32, 1); }
+  .nk-ficha[aria-current="true"] { background: #c6f432; border-color: #c6f432; color: #111418; font-weight: 600; }
   .nk-ficha:active { transform: scale(.97); }
-  .nk-ficha:focus-visible { outline: 2px solid #111418; outline-offset: 2px; }
+  .nk-ficha:focus-visible { outline: 2px solid #c6f432; outline-offset: 2px; }
 }
 @media (min-width: 376px) and (max-width: 760px) { #servicios .nk-carrusel-riel ul { font-size: 15px !important; } }
