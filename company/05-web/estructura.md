@@ -29,6 +29,8 @@ Entender qué hacemos → reconocer su problema → ver cómo lo resolvemos → 
 
 ### 1. Portada
 
+- **Desde la v1.16 (vigente; lo de abajo queda como historia):** título "Datos, automatización e IA para tu empresa"; frase "Datos que trabajan. Procesos que fluyen." (y "Empieza por lo que necesitas." solo en computador). De fondo, una red de sistemas en 3D: Hojas, WhatsApp y Correo entran al núcleo "ni" y salen como tablero al día, pedido registrado y respuesta lista. En celular se cuenta una historia a la vez, para no llenar la pantalla. Se comparó con otra versión de tres capas (datos, automatización, IA) y se eligió esta porque pone la marca al centro.
+
 - **En celular (desde la v1.3):** solo lo principal: etiqueta, título, frase y botones. Sin la animación de tres escenas ni el fondo animado, y con menos espacio arriba (40 px), para que todo quepa en la primera pantalla.
 
 - **Objetivo:** que en 5 segundos se entienda qué hace nniklab.

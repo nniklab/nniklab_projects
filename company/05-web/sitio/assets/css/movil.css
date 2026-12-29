@@ -5,22 +5,7 @@
   /* Fondo continuo: sin líneas entre secciones */
   main > section { border-color: transparent !important; }
 
-  /* 1. Portada: título y texto arriba, animación centrada en el espacio libre y botones abajo, todo sobre el mismo fondo */
-  .pv-zona { border-bottom: 0; background: var(--fondo); }
-  .pv-contenido { justify-content: flex-start; gap: 0; padding: clamp(18px, 3.2vh, 28px) 24px 24px; }
-  .pv-titulo { order: 1; }
-  .pv-frase { order: 2; margin-top: 12px; font-size: clamp(15px, 4.3vw, 17px); line-height: 1.45; color: #c9ced6; }
-  .pv-frase b { font-weight: 600; color: #c6f432; }
-  .pv-caja { order: 3; margin-top: auto; margin-bottom: auto; padding: 12px 0; --alto: clamp(150px, calc(100vh - 424px), 77.78vw); }
-  @supports (height: 100svh) { .pv-caja { --alto: clamp(150px, calc(100svh - 424px), 77.78vw); } }
-  .pv { -webkit-mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent), linear-gradient(transparent, #000 5%, #000 95%, transparent); -webkit-mask-composite: source-in; mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent), linear-gradient(transparent, #000 5%, #000 95%, transparent); mask-composite: intersect; }
-  /* Pausa: sin botón a la vista; toda la animación se toca para pausar o seguir. El ícono solo aparece mientras está en pausa */
-  .pv-pausa:not([hidden]) { inset: 0; width: 100%; height: 100%; border: 0; background: transparent; -webkit-tap-highlight-color: transparent; }
-  .pv-pausa svg { box-sizing: border-box; width: 48px; height: 48px; padding: 16px; border-radius: 50%; background: rgba(18, 20, 22, .72); opacity: 0; transform: scale(.8); transition: opacity .2s ease, transform .2s ease; }
-  .pv-pausa.pv-quieta svg { opacity: 1; transform: none; }
-  main .pv-pausa:focus-visible { outline: 2px solid #c6f432 !important; outline-offset: -6px; }
-  .pv-botones { order: 4; gap: 10px; }
-  /* Botones: ícono y texto a la izquierda, flecha a la derecha */
+  /* 1. Botones de la portada (el resto está en portada.css): ícono y texto a la izquierda, flecha a la derecha */
   .pv-btn { min-height: 56px; gap: 12px; font-size: 17px; }
   .pv-rayo { color: #c6f432; }
   .pv-ico { display: block; flex: 0 0 auto; }
@@ -51,7 +36,6 @@
   #contacto .nk-btn-primario { animation: none; box-shadow: none; }
 }
 @media (max-width: 599px) {
-  .pv-botones { flex-direction: column; }
   .pv-btn { flex: none; }
 }
 /* Encabezado: grafito sólido siempre, menú a la derecha y un solo "Agenda una reunión" a la vista (cta-celular.js) */

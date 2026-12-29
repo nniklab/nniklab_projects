@@ -1,0 +1,64 @@
+/* Portada: red de sistemas en 3D (portada.js). Los botones .pv-btn están en v18.css y movil.css */
+.po { position: relative; overflow: hidden; background: #111418; isolation: isolate; min-height: clamp(580px, calc(100vh - 77px), 960px); display: flex; }
+.po canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -3; }
+.po .r3-luz { z-index: -2; }
+.po::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.po-c { position: relative; z-index: 1; box-sizing: border-box; width: 100%; max-width: 1200px; margin: 0 auto; padding: 28px 24px 32px; display: flex; flex-direction: column; pointer-events: none; }
+.po-c a, .po-pausa { pointer-events: auto; }
+.po-t { margin: 0; font: 700 60px/1.04 'Space Grotesk', Arial, sans-serif; letter-spacing: -.035em; color: #f4f4f2; }
+.po-t span { transition: color .5s ease; }
+.po-t .on { color: #c6f432; }
+.po-f { margin: 0; line-height: 1.5; color: #d3d7dd; }
+.po-f b { font-weight: 600; color: #f4f4f2; }
+.po-b { display: flex; gap: 16px; }
+.po-pausa:not([hidden]) { position: absolute; z-index: 3; width: 44px; height: 44px; padding: 0; display: flex; align-items: center; justify-content: center; border: 1px solid #6b7280; border-radius: 0; background: #111418cc; color: #f4f4f2; cursor: pointer; }
+
+/* Lo que llega (r3-in) y lo que queda resuelto (r3-out) */
+.r3-in, .r3-out { position: absolute; left: 0; top: 0; z-index: 0; box-sizing: border-box; pointer-events: none; will-change: transform; color: #f4f4f2; font: 600 14px/1.25 Inter, Arial, sans-serif; }
+.r3-in { display: flex; flex-direction: column; align-items: center; gap: 3px; white-space: nowrap; text-align: center; text-shadow: 0 1px 8px #111418, 0 0 3px #111418; }
+.r3-in i { width: 60px; height: 60px; margin-bottom: 4px; border-radius: 14px; background: #f4f4f2; border: 3px solid #2e333b; box-sizing: border-box; display: flex; align-items: center; justify-content: center; box-shadow: 0 12px 26px #0008; transition: border-color .25s ease, box-shadow .25s ease; }
+.r3-in :is(img, svg) { width: 32px; height: 32px; display: block; }
+.r3-in small { font: 400 12px 'JetBrains Mono', Consolas, monospace; color: #b3bac4; transition: color .25s ease; }
+.r3-in.on i { border-color: #c6f432; box-shadow: 0 0 44px #c6f43299; } .r3-in.on small { color: #c6f432; }
+.r3-out { width: 208px; min-height: 118px; padding: 13px 14px 14px; border: 1px solid #3a414b; border-radius: 12px; background: #171a1ff2; box-shadow: 0 16px 36px #0009; transition: border-color .25s ease, box-shadow .25s ease; }
+.r3-out header { display: flex; align-items: center; gap: 9px; margin-bottom: 11px; white-space: nowrap; }
+.r3-out header img { width: 20px; height: 20px; padding: 4px; border-radius: 6px; background: #f4f4f2; }
+.r3-out.on { border-color: #c6f432; box-shadow: 0 0 54px #c6f43266, 0 16px 36px #0009; }
+.r3-bar { height: 50px; display: flex; align-items: flex-end; gap: 7px; border-bottom: 1px solid #3a414b; }
+.r3-bar u { flex: 1; height: var(--h); border-radius: 3px 3px 0 0; background: #8b94a1; transform: scaleY(var(--v, 0)); transform-origin: bottom; } .r3-bar u:last-child { background: #c6f432; }
+.r3-ped { display: flex; align-items: center; justify-content: space-between; height: 50px; padding: 0 12px; border-radius: 8px; background: #252a31; font-weight: 500; }
+.r3-ped svg { width: 28px; height: 28px; padding: 4px; box-sizing: border-box; border-radius: 50%; background: #c6f432; transform: scale(calc(.4 + .6 * var(--v, 0))); opacity: var(--v, 0); } .r3-ped path { stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--v, 0)); }
+.r3-txt { margin: 0; box-sizing: border-box; min-height: 50px; padding: 8px 11px; border-radius: 8px 8px 8px 2px; background: #252a31; font-weight: 400; font-size: 13px; line-height: 1.35; }
+
+/* Computador: texto a la izquierda, red a la derecha con las tres historias a la vista */
+@media (min-width: 861px) {
+  .po::before { background: linear-gradient(90deg, #111418f0 12%, #111418b3 34%, #11141800 52%), linear-gradient(transparent 80%, #111418 100%); }
+  .po-c { justify-content: center; }
+  .po-h, .po-t br { display: none; }
+  .po-t { max-width: 7.6em; font-size: clamp(42px, 4.75vw, 66px); line-height: 1.02; }
+  .po-f { margin-top: 24px; font-size: 19px; } .po-b { margin-top: 34px; }
+  .po-pausa:not([hidden]) { right: 24px; top: 20px; }
+}
+@media (min-width: 861px) and (max-width: 1320px) { .po-pausa:not([hidden]) { top: auto; right: auto; bottom: 16px; left: max(24px, calc((100% - 1200px) / 2 + 24px)); } }
+@media (min-width: 861px) and (max-width: 1180px) { .r3-out { width: 172px; } .po-b { flex-direction: column; align-items: flex-start; } }
+
+/* Celular: título, frase, animación y botones; una historia a la vez. El botón de pausa cubre la portada y solo se ve en pausa */
+@media (max-width: 860px) {
+  .po { background: #121416; min-height: calc(100vh - 69px); min-height: calc(100svh - 69px); }
+  .po::before { background: linear-gradient(#121416f2 18%, #12141600 38%, #12141600 78%, #121416d9 92%); }
+  .po-c { padding: clamp(18px, 3.2vh, 28px) 24px 24px; }
+  .po-pie { display: contents; }
+  .po-t { order: 1; font-size: clamp(27px, 8.7vw, 46px); line-height: 1.06; }
+  .po-f { order: 2; margin-top: 12px; font-size: clamp(15px, 4.3vw, 17px); line-height: 1.45; } .po-f b span { display: inline-block; } .po-extra { display: none; }
+  .po-h { order: 3; flex: 1; min-height: 190px; }
+  .po-b { order: 4; flex-direction: column; gap: 10px; }
+  .po-pausa:not([hidden]) { inset: 0; width: 100%; height: 100%; border: 0; background: none; z-index: 0; -webkit-tap-highlight-color: transparent; }
+  .po-pausa svg { box-sizing: border-box; width: 48px; height: 48px; padding: 16px; border-radius: 50%; background: #121416b8; opacity: 0; transition: opacity .2s ease; }
+  .po-pausa.quieta svg { opacity: 1; }
+  main .po-pausa:focus-visible { outline: 2px solid #c6f432 !important; outline-offset: -6px; }
+  .r3-in { font-size: 12px; gap: 1px; } .r3-in small { display: none; } .r3-in i { width: 46px; height: 46px; border-radius: 11px; } .r3-in :is(img, svg) { width: 25px; height: 25px; }
+  .r3-out { width: 224px; min-height: 0; padding: 10px 12px 12px; border-radius: 11px; line-height: 1.15; } .r3-out header { gap: 8px; margin-bottom: 8px; } .r3-out header img { width: 16px; height: 16px; }
+  .r3-bar, .r3-ped { height: 42px; } .r3-bar { gap: 4px; } .r3-ped svg { width: 25px; height: 25px; flex: none; }
+  .r3-txt { min-height: 42px; padding: 5px 10px; line-height: 1.25; }
+  .r3-corta .r3-in { display: none; } /* teléfonos bajos: quedan el núcleo y el resultado */
+}

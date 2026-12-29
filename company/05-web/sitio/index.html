@@ -25,11 +25,12 @@
 <link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/fuentes.css?v=1.15.1">
-<link rel="stylesheet" href="assets/css/nniklab.css?v=1.15.1">
-<link rel="stylesheet" href="assets/css/v18.css?v=1.15.1">
-<link rel="stylesheet" href="assets/css/movil.css?v=1.15.1">
-<link rel="stylesheet" href="assets/css/pedido.css?v=1.15.1">
+<link rel="stylesheet" href="assets/css/fuentes.css?v=1.16">
+<link rel="stylesheet" href="assets/css/nniklab.css?v=1.16">
+<link rel="stylesheet" href="assets/css/v18.css?v=1.16">
+<link rel="stylesheet" href="assets/css/movil.css?v=1.16">
+<link rel="stylesheet" href="assets/css/pedido.css?v=1.16">
+<link rel="stylesheet" href="assets/css/portada.css?v=1.16">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"nniklab","url":"https://nniklab.github.io/nniklab_projects/","logo":"https://nniklab.github.io/nniklab_projects/assets/img/marca/icono-512.png","image":"https://nniklab.github.io/nniklab_projects/assets/img/marca/og-nniklab.jpg","description":"Soluciones tecnológicas de datos, automatización e IA para negocios y empresas.","email":"nniklab@outlook.com","telephone":"+593995784113","knowsLanguage":"es"}</script>
 </head>
 <body>
@@ -55,21 +56,16 @@
 
 <!-- 1. Portada -->
 <main id="contenido">
-<section id="inicio" class="pv-zona">
-<!-- Portada "Del caos a la decisión" (Remotion: nniklab-caos-a-decision-horizontal y -celular). portada-video.js elige el video según el ancho; la imagen fija está en v18.css -->
-<div class="pv-contenido">
-<h1 class="pv-titulo nk-entra">Datos que trabajan.<br>Procesos que fluyen.</h1>
-<div class="pv-caja">
-<video id="portada-video" class="pv" muted loop playsinline preload="none" data-ancho="assets/video/portada-web.mp4" data-celular="assets/video/portada-celular.mp4" aria-label="Archivos y mensajes sueltos se convierten en un tablero, en tareas que se resuelven solas y en una decisión con IA"></video>
-<button type="button" id="pv-pausa" class="nk-barre pv-pausa" aria-label="Pausar animación" hidden><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h3.5v12H3zM9.5 2H13v12H9.5z" fill="currentColor"></path></svg></button>
-</div>
-<p class="pv-frase nk-entra-2"><span>Menos trabajo manual y respuestas claras para decidir.</span> <span><b>Datos, automatización e IA:</b> empieza por lo que necesitas.</span></p>
-<div class="pv-botones nk-entra-3">
+<section id="inicio" class="po"><!-- Red de sistemas en 3D: la dibuja portada.js -->
+<canvas role="img" aria-label="Hojas, mensajes de WhatsApp y correos entran a nniklab y salen como un tablero al día, un pedido registrado y una respuesta lista"></canvas>
+<button type="button" class="nk-barre po-pausa" aria-label="Pausar animación" hidden><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h3.5v12H3zM9.5 2H13v12H9.5z" fill="currentColor"/></svg></button>
+<div class="po-c"><div class="po-h"></div>
+<h1 class="po-t"><span data-i="0">Datos</span>, <span data-i="1">automatización</span> <br><span class="po-e">e </span><span data-i="2">IA</span> para tu&nbsp;empresa</h1>
+<div class="po-pie"><p class="po-f"><b><span>Datos que trabajan.</span> <span>Procesos que fluyen.</span></b><span class="po-extra"><br>Empieza por lo que necesitas.</span></p>
+<div class="po-b">
 <a href="#contacto" class="nk-btn-primario nk-exp pv-btn pv-btn-1"><svg class="pv-ico" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.5h14V17H3zM3 8.5h14M6.5 2v4M13.5 2v4"></path></svg>Agenda una reunión<span class="nk-exp-caja" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"></path></svg></span></a>
 <a href="#servicios" class="nk-btn-secundario nk-exp nk-exp-osc pv-btn pv-btn-2"><svg class="pv-ico pv-rayo" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.5 2L4 11.5h5L8 18l7.5-9.5h-5z"></path></svg>Ver servicios<span class="nk-exp-caja" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"></path></svg></span></a>
-</div>
-</div>
-</section>
+</div></div></div></section>
 
 <!-- 2. Lo que hacemos (servicios) -->
 <section id="servicios" class="nk-bg-chips nk-svc" style="border-bottom: 1px solid #2e333b">
@@ -452,9 +448,9 @@
 </footer>
 
 </div>
-<script src="assets/js/nniklab.js?v=1.15.1" defer></script>
-<script src="assets/js/pedido.js?v=1.15.1" defer></script>
-<script src="assets/js/portada-video.js?v=1.15.1" defer></script>
-<script src="assets/js/cta-celular.js?v=1.15.1" defer></script>
+<script src="assets/js/nniklab.js?v=1.16" defer></script>
+<script src="assets/js/pedido.js?v=1.16" defer></script>
+<script src="assets/js/portada.js?v=1.16" defer></script>
+<script src="assets/js/cta-celular.js?v=1.16" defer></script>
 </body>
 </html>
