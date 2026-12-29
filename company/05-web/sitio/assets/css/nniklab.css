@@ -132,7 +132,6 @@ html { scroll-behavior: smooth; }
 /* Celular */
 @media (max-width: 760px) {
   .nk-nav-cta { padding: 10px 14px !important; font-size: 14px !important; }
-  .nk-riel { display: none !important; }
   .nk-etiqueta { font-size: 18px; }
   .nk-carrusel-riel { display: flex !important; overflow-x: auto; scroll-snap-type: x mandatory; gap: 16px !important; margin: 0 -24px !important; padding: 0 24px 8px !important; scroll-padding: 0 24px; scrollbar-width: none; overscroll-behavior-x: contain; list-style: none; }
   .nk-carrusel-riel::-webkit-scrollbar { display: none; }
@@ -255,27 +254,7 @@ html { scroll-behavior: smooth; }
   #servicios .nk-carrusel-riel .nk-svc-logro { padding-top: 12px !important; }
 }
 
-/* Cómo trabajamos: línea de tiempo que se llena con el scroll y vista previa de cada entregable */
-.nk-ct .nk-carrusel-riel { view-timeline-name: --nk-ct; }
-.nk-ct-relleno { position: absolute; inset: 0; background: var(--paso, #5e7a0e); transform-origin: left; }
-@keyframes nk-ct-llena { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-@keyframes nk-ct-activa { from { background: var(--paso-antes, #c9ccc4); } to { background: var(--paso, #5e7a0e); } }
-@keyframes nk-ct-meta { from { background: #4b5563; box-shadow: 0 0 0 0 rgba(198, 244, 50, 0); } to { background: #c6f432; box-shadow: 0 0 0 6px rgba(198, 244, 50, 0.18); } }
-@supports (animation-timeline: view()) {
-  @media (min-width: 761px) and (prefers-reduced-motion: no-preference) {
-    .nk-ct-relleno, .nk-ct-paso, .nk-ct-meta { animation-timing-function: linear; animation-fill-mode: both; animation-timeline: --nk-ct; }
-    .nk-ct-relleno { animation-name: nk-ct-llena; }
-    .nk-ct-paso { animation-name: nk-ct-activa; }
-    .nk-ct-meta { animation-name: nk-ct-meta; animation-range: contain 0% contain 10%; }
-    .nk-ct-riel > li:nth-child(1) .nk-ct-paso { animation-range: entry 20% entry 30%; }
-    .nk-ct-riel > li:nth-child(1) .nk-ct-relleno { animation-range: entry 30% entry 55%; }
-    .nk-ct-riel > li:nth-child(2) .nk-ct-paso { animation-range: entry 53% entry 58%; }
-    .nk-ct-riel > li:nth-child(2) .nk-ct-relleno { animation-range: entry 55% entry 80%; }
-    .nk-ct-riel > li:nth-child(3) .nk-ct-paso { animation-range: entry 78% entry 83%; }
-    .nk-ct-riel > li:nth-child(3) .nk-ct-relleno { animation-range: entry 80% entry 100%; }
-  }
-}
-
+/* Cómo trabajamos: vista previa de cada entregable */
 /* Vista previa del entregable (ciclo de 4,8 s) */
 .nk-ct-prev { position: relative; height: 112px; box-sizing: border-box; margin: 6px 0 10px; padding: 12px; background: #f4f4f2; border: 1px solid #e3e4e0; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column; gap: 6px; font-family: 'JetBrains Mono', Consolas, monospace; font-size: 11px; line-height: 1.3; color: #4b5563; }
 .nk-ct-prev-oscura { background: #1a1d22; border-color: #2e333b; color: #9ca3af; }
@@ -407,7 +386,7 @@ html { scroll-behavior: smooth; }
 /* Tecnologías: barra de logos en movimiento. Se detiene con el mouse encima, al enfocarla o al tocarla */
 .nk-tecs { box-sizing: border-box; max-width: 1200px; margin: 0 auto; padding: clamp(64px, 8vw, 96px) 24px; display: flex; flex-direction: column; gap: 32px; }
 .nk-tecs-cab { display: flex; flex-direction: column; gap: 16px; max-width: 720px; }
-.nk-tec-barra { display: grid; grid-template-columns: 296px minmax(0, 1fr); align-items: center; background: #1a1d22; border: 1px solid #2e333b; color: #f4f4f2; }
+.nk-tec-barra { display: grid; grid-template-columns: 296px minmax(0, 1fr); align-items: center; color: #f4f4f2; background: #1a1d22; }
 .nk-tec-texto { margin: 0; padding: 0 0 0 28px; font-family: 'Space Grotesk', Arial, sans-serif; font-size: 20px; font-weight: 500; line-height: 1.35; text-wrap: balance; }
 .nk-tec-ventana { overflow: hidden; user-select: none; -webkit-mask-image: linear-gradient(to right, transparent, #000 128px); mask-image: linear-gradient(to right, transparent, #000 128px); }
 .nk-tec-ventana:focus-visible { outline: 2px solid #c6f432; outline-offset: -4px; -webkit-mask-image: none; mask-image: none; }
@@ -429,7 +408,7 @@ html { scroll-behavior: smooth; }
 @media (max-width: 760px) {
   .nk-tecs { padding: 56px 24px; gap: 20px; }
   .nk-tecs-cab { gap: 12px; }
-  .nk-tec-barra { grid-template-columns: minmax(0, 1fr); border: 0; border-radius: 8px; overflow: hidden; }
+  .nk-tec-barra { grid-template-columns: minmax(0, 1fr); border-radius: 8px; overflow: hidden; }
   .nk-tec-texto { padding: 22px 20px 0; font-size: 18px; text-align: center; }
   .nk-tec-ventana { -webkit-mask-image: linear-gradient(to right, transparent, #000 32px, #000 calc(100% - 32px), transparent); mask-image: linear-gradient(to right, transparent, #000 32px, #000 calc(100% - 32px), transparent); }
   .nk-tec { height: 96px; padding: 0 20px; }
@@ -450,14 +429,13 @@ html { scroll-behavior: smooth; }
   #que-puedes-lograr, #como-trabajamos, #equipo { background: #111418 !important; }
 
   /* Cómo trabajamos, de clara a oscura */
-  #como-trabajamos { --paso: #c6f432; --paso-antes: #4b5563; color: #f4f4f2 !important; }
+  #como-trabajamos { --paso: #c6f432; color: #f4f4f2 !important; }
   #como-trabajamos .nk-etiqueta { color: #c6f432 !important; }
   #como-trabajamos [style*="color: #4b5563"] { color: #9ca3af !important; }
   .nk-card-claro { background: #1a1d22 !important; border-color: #2e333b !important; }
   .nk-card-claro:hover { border-color: #c6f432 !important; }
   .nk-card-claro [style*="color: #111418"] { color: #f4f4f2 !important; }
   .nk-card-claro [style*="solid #e3e4e0"] { border-color: #2e333b !important; }
-  .nk-card-claro .nk-riel { background: #2e333b !important; }
   .nk-ct-prev { background: #111418; border-color: #2e333b; color: #9ca3af; }
   .nk-ct-fila > span:nth-child(2) { color: #f4f4f2; }
   .nk-ct-nodo { border-color: #c6f432; }
@@ -489,5 +467,21 @@ html { scroll-behavior: smooth; }
     #que-puedes-lograr .par:nth-child(even), .nk-ct-riel > li:nth-child(2) { animation-range: entry 4vh entry 42vh; }
     .nk-ct-riel > li:nth-child(3) { animation-range: entry 8vh entry 46vh; }
     .nk-ct-riel > li:nth-child(4) { animation-range: entry 12vh entry 50vh; }
+  }
+}
+
+/* Computador: el recuadro de Tecnologías no tiene contorno; su fondo se difumina hasta perderse en el de la página */
+@media (min-width: 861px) {
+  .nk-tec-barra { position: relative; isolation: isolate; grid-template-columns: 268px minmax(0, 1fr); background: none; }
+  .nk-tec-texto { padding-left: 0; }
+  .nk-tec-barra::before {
+    content: ""; position: absolute; z-index: -1; inset: -16px 0; background: #1a1d22;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 18%, #000 82%, transparent), linear-gradient(to bottom, transparent, #000 38%, #000 62%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 18%, #000 82%, transparent), linear-gradient(to bottom, transparent, #000 38%, #000 62%, transparent);
+    -webkit-mask-composite: source-in; mask-composite: intersect;
+  }
+  .nk-tec-ventana:not(:focus-visible) {
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 128px, #000 calc(100% - 128px), transparent);
+    mask-image: linear-gradient(to right, transparent, #000 128px, #000 calc(100% - 128px), transparent);
   }
 }

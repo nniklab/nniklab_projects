@@ -111,7 +111,7 @@ Los textos de "Recibes" son un borrador para revisar.
 - **Escritorio:** seis tarjetas en una grilla de 3 × 2 (2 columnas en tablet), con el estilo de las tarjetas de Servicios: ícono lima, número, nombre del área, una frase de para qué sirve y las tecnologías como etiquetas en JetBrains Mono.
 - **Celular:** carrusel de una tarjeta a la vez, con el borde de la siguiente asomando. Avanza solo cada 5 segundos y vuelve a la primera al llegar al final. Debajo: flecha ← (anterior), seis indicadores y flecha → (siguiente). El indicador activo es una barra lima que se llena en los 5 segundos. Se pausa mientras el usuario toca el carrusel; al deslizar, tocar una flecha o un indicador, el conteo vuelve a empezar. Solo avanza con la sección en pantalla, y no avanza solo si el sistema pide reducir el movimiento.
 - **Sin logos:** las tecnologías van solo en texto, para no usar marcas de terceros fuera de lo que permiten sus términos.
-- **Subtítulo:** "Plataformas líderes del mercado, y nos adaptamos a las que ya usa tu empresa."
+- **Texto de la barra:** "Nos adaptamos a lo que ya usa tu empresa." (v1.13.1)
 
 Tarjetas:
 

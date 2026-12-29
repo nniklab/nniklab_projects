@@ -41,8 +41,7 @@
   .nk-card-claro [style*="color: #111418"] { color: #f4f4f2 !important; }
   .nk-card-claro [style*="color: #4b5563"] { color: #9ca3af !important; }
   .nk-card-claro [style*="solid #e3e4e0"] { border-color: #2e333b !important; }
-  .nk-card-claro .nk-riel { background: #2e333b !important; }
-  .nk-ct-paso, .nk-ct-relleno { background: #c6f432 !important; }
+  .nk-ct-paso { background: #c6f432 !important; }
   .nk-ct-prev { background: #111418; border-color: #2e333b; color: #9ca3af; }
   .nk-ct-fila > span:nth-child(2) { color: #f4f4f2; }
   .nk-ct-nodo { border-color: #c6f432; }
