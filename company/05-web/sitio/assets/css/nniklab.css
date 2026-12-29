@@ -371,12 +371,11 @@ html { scroll-behavior: smooth; }
 /* Halo: anclado detrás del panel; se acerca al mouse sin alejarse demasiado */
 .nk-halo { transform: translate(calc(min(50vw + 304px, 75vw + 4px) - 360px), 40px); transition: transform .5s cubic-bezier(.2, .7, .2, 1); }
 
-/* Celular: menos espacio entre secciones (50 %) y sin el ejemplo combinado de "Qué puedes lograr" */
+/* Celular: menos espacio entre secciones (50 %) */
 @media (max-width: 760px) {
   [style*="padding: clamp(64px, 8vw, 96px) 24px"] { padding-top: 32px !important; padding-bottom: 32px !important; }
   .nk-cierre-contenido { padding-top: 40px !important; padding-bottom: 40px !important; }
   .nk-portada-contenido { padding-top: 24px !important; padding-bottom: 28px !important; }
-  .nk-combinado { display: none !important; }
 }
 
 /* Tecnologías: barra de logos en movimiento. Se detiene con el mouse encima, al enfocarla o al tocarla */
@@ -445,7 +444,7 @@ html { scroll-behavior: smooth; }
 @supports (animation-timeline: view()) and (animation-range: entry 0% entry 38vh) {
   @media screen and (min-width: 861px) and (prefers-reduced-motion: no-preference) {
     :is(#servicios, #que-puedes-lograr, #como-trabajamos) > div > div:first-child,
-    #que-puedes-lograr .par, #que-puedes-lograr .nk-combinado,
+    #que-puedes-lograr .nk-carrusel,
     .nk-ct-riel > li,
     #equipo > div > div,
     .nk-tecs-cab, .nk-tec-barra, .nk-tec-otra {
@@ -456,9 +455,9 @@ html { scroll-behavior: smooth; }
     .nk-svc .nk-carrusel-riel > article:nth-child(2) { animation-range: entry 4vh entry 42vh; }
     .nk-svc .nk-carrusel-riel > article:nth-child(3) { animation-range: entry 8vh entry 46vh; }
     /* En pantallas anchas, las tarjetas de una misma fila entran una tras otra */
-    #que-puedes-lograr .par:nth-child(2), .nk-ct-riel > li:nth-child(2) { animation-range: entry 4vh entry 42vh; }
-    #que-puedes-lograr .par:nth-child(3), .nk-ct-riel > li:nth-child(3) { animation-range: entry 8vh entry 46vh; }
-    #que-puedes-lograr .par:nth-child(4), .nk-ct-riel > li:nth-child(4) { animation-range: entry 12vh entry 50vh; }
+    .nk-ct-riel > li:nth-child(2) { animation-range: entry 4vh entry 42vh; }
+    .nk-ct-riel > li:nth-child(3) { animation-range: entry 8vh entry 46vh; }
+    .nk-ct-riel > li:nth-child(4) { animation-range: entry 12vh entry 50vh; }
   }
 }
 

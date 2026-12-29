@@ -99,7 +99,6 @@
 .par-cols i { flex: 1; height: 40%; background: #c9ccc4; transform-origin: bottom; }
 .par-cols i:nth-child(2) { height: 55%; } .par-cols i:nth-child(3) { height: 48%; } .par-cols i:nth-child(4) { height: 68%; }
 .par-cols i:nth-child(5) { height: 74%; } .par-cols i:nth-child(6) { height: 100%; background: #111418; }
-@media (min-width: 761px) and (max-width: 1180px) { .par-activo { grid-template-columns: repeat(2, minmax(0, 1fr)); } .par-activo .par { min-height: 460px; } }
 @media (prefers-reduced-motion: no-preference) {
   .par-abierta .par-clara > :is(h3, .par-tx, .par-volver) { animation: par-sube .45s .18s cubic-bezier(.2, .7, .2, 1) both; }
   .par-abierta .par-clara > .par-tx { animation-delay: .25s; }
@@ -121,13 +120,6 @@
 @media (max-width: 860px) {
   .nk-cierre-botones { width: 100%; flex-direction: column; align-items: center; gap: 10px; }
   .nk-btn-wa { border-color: #36393d; background: #1e2022; }
-}
-
-/* Un pedido, de principio a fin: los cuatro pasos en una sola línea cuando hay espacio */
-.nk-pasos { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-size: 15px; }
-@media (min-width: 1181px) {
-  .nk-pasos { flex-wrap: nowrap; gap: 10px; }
-  .nk-pasos > span:not([aria-hidden]) { flex: 1 1 auto; padding: 12px 10px !important; text-align: center; white-space: nowrap; }
 }
 
 /* Correo y teléfono: zona de toque cómoda */
