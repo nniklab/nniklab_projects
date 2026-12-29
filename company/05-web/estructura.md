@@ -163,7 +163,7 @@ Tarjetas:
 
 - **Fotos:** solo las cuatro escenas de oficina de "Lo que te frena" (en `../06-publicidad/imagenes/fondos/`). Las secciones usan fondos lisos que alternan grafito y gris superficie; la portada y el cierre llevan fondos animados en lugar de fotos. Los fondos de ondas, espacio oscuro, líneas de luz y microchips no se usan en la v1 y quedan guardados.
 - **Gráficos propios** (en `../06-publicidad/imagenes/graficos/svg/`): datos, IA, automatización e integración; se pueden reutilizar en servicios y ejemplos.
-- **Logos de tecnologías** (en `recursos/tecnologias/`): se usaban solo en el diagrama "Cómo se conectan"; desde la v1.2 el sitio no muestra logos de terceros. Quedan para el video de esa sección.
+- **Logos de tecnologías** (en `recursos/tecnologias/`): se usaban solo en el diagrama "Cómo se conectan"; entre la v1.2 y la v1.12.1 el sitio no mostró logos de terceros. Desde la v1.13 (2026-12-28), 15 logos originales van en la barra en movimiento de "Tecnologías".
 - **Imagen para compartir en redes:** `sitio/assets/img/marca/og-nniklab.jpg` (1200 × 630).
 - **Pendiente:** foto de Juan para "Conoce a nuestro equipo".
 

@@ -150,3 +150,13 @@
 
   // "Agenda una reunión" del cierre: el formulario de n8n se conectará más adelante.
 })();
+
+/* Barra de tecnologías: en pantallas táctiles, un toque la detiene y otro la reanuda */
+(function () {
+  'use strict';
+  var v = document.querySelector('.nk-tec-ventana');
+  if (!v) return;
+  v.addEventListener('click', function () {
+    if (window.matchMedia('(hover: none)').matches) v.classList.toggle('nk-quieta');
+  });
+})();
