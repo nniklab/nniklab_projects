@@ -446,7 +446,7 @@ html { scroll-behavior: smooth; }
     :is(#servicios, #que-puedes-lograr, #como-trabajamos) > div > div:first-child,
     #que-puedes-lograr .nk-carrusel,
     .nk-ct-riel > li,
-    #equipo > div > div,
+    #equipo > div > div, #equipo > div > article,
     .nk-tecs-cab, .nk-tec-barra, .nk-tec-otra {
       animation: nk-aparece linear both; animation-timeline: view(); animation-range: entry 0% entry 38vh;
     }
@@ -477,3 +477,6 @@ html { scroll-behavior: smooth; }
 @media (min-width: 761px) { .nk-tec-barra { grid-template-columns: 268px minmax(0, 1fr); } .nk-tec-texto { padding-left: 0; } }
 @media (max-width: 760px) { .nk-tec-barra { --lado: 24%; --orilla: 72px; } }
 @media (prefers-reduced-motion: reduce) { .nk-tec-ventana:not(:focus-visible) { -webkit-mask-image: none; mask-image: none; } }
+
+/* Sin líneas entre secciones ni antes del pie de página */
+main > section, body footer { border-top-color: transparent !important; border-bottom-color: transparent !important; }
