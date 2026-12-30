@@ -1,6 +1,6 @@
 # Web
 
-Sitio web de nniklab: una sola página con las secciones definidas en `estructura.md`. El código del sitio está en `sitio/`.
+Sitio web de nniklab: una página principal con las secciones definidas en `estructura.md` y, desde la v1.17, la página "Cómo funciona". El código del sitio está en `sitio/`.
 
 ## Archivos
 
@@ -51,6 +51,7 @@ Sitio web de nniklab: una sola página con las secciones definidas en `estructur
 | **v1.15.1** | 2026-12-29 | "Qué puedes lograr": en computador y tablet, la tarjeta animada mide lo mismo que las demás; título en dos líneas y texto de abajo más pequeño. Celular sin cambios. |
 | **v1.16** | 2026-12-29 | Portada nueva: "Datos, automatización e IA para tu empresa" sobre una red de sistemas en 3D que se dibuja en vivo. Lo que llega (Hojas, WhatsApp, Correo) entra al núcleo "ni" y sale resuelto (tablero al día, pedido registrado, respuesta lista), y en el título se ilumina el servicio que está trabajando. En computador se ven las tres historias y la escena responde al mouse; en celular, una a la vez, con un solo resultado y sin "Empieza por lo que necesitas.". Reemplaza a los videos de la portada (unos 3 MB por visita), que quedan guardados en `assets/video/` sin usarse. |
 | **v1.16.1** | 2026-12-29 | Imagen nueva al compartir el enlace (WhatsApp, LinkedIn), con la portada en 3D. Archivo `og-portada.jpg`, con otro nombre para que las redes no muestren la anterior. |
+| **v1.17** | 2026-12-29 | Página nueva "Cómo funciona" (`como-funciona/`): un pedido recorre las cuatro capas (conexión, datos, automatización e IA), con una demostración y los entregables de cada una; se abre desde el botón "Ver el flujo completo" de Servicios. En celular, "Cómo trabajamos" cambia sus cuatro tarjetas por una animación de 43,6 s: una fábrica en 2D que lleva el proyecto por las cuatro etapas, con botones 1 a 4, pausa y "Oír" (voz y música; empieza en silencio y el video solo se descarga en celular). En computador: Servicios más compacto (cabe en una pantalla desde unos 840 px de alto), el mismo espacio entre secciones y el botón de pausa de la portada, más discreto. Cierre: título "¿Qué te quita más tiempo hoy?", también en celular, texto nuevo y sin la etiqueta "siguiente_paso". |
 
 Cada versión nueva se anota aquí y se marca con una etiqueta de git (por ejemplo `web-v1.0`).
 

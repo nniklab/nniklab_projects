@@ -1,0 +1,42 @@
+/* v1.17: espacios entre secciones, Servicios con el botón del flujo completo y animación de Cómo trabajamos en celular. Se carga al final */
+.nk-svc-lado { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; max-width: 380px; }
+.nk-svc-ver { flex: none; background: #c6f432; color: #111418; font-weight: 600; } .nk-svc-ver-cel { display: none !important; }
+.nk-svc-logro { text-wrap: balance; }
+
+/* Espacios: el mismo aire arriba y abajo en todas las secciones */
+@media (min-width: 761px) {
+  main { --aire: clamp(56px, 5.2vw, 72px); }
+  main > section:not(#inicio) > div[style*="8vw"], main > .nk-tecs { padding-top: var(--aire) !important; padding-bottom: var(--aire) !important; }
+  main > section > div[style*="gap: 48px"] { gap: 36px !important; }
+  #contacto .nk-cierre-contenido { padding-top: var(--aire) !important; padding-bottom: var(--aire) !important; gap: 28px !important; }
+}
+/* Servicios completo, con su botón, en un monitor normal */
+@media (min-width: 1025px) {
+  main > section[id] { scroll-margin-top: 44px; }
+  #servicios > div { gap: 28px !important; }
+  #servicios .nk-card { padding: 24px 26px !important; gap: 18px !important; } #servicios .nk-svc-escena { height: 132px; } #servicios .nk-svc-barras { height: 58px; } #servicios .nk-svc-texto { gap: 12px; }
+  /* Centrada en el alto visible (sin el encabezado, 76 px): el mismo aire arriba y abajo */
+  #servicios { scroll-margin-top: 76px !important; box-sizing: border-box; min-height: min(calc(100svh - 76px), 840px); display: flex; flex-direction: column; justify-content: center; }
+  main > #servicios:not(#inicio) > div[style*="8vw"] { box-sizing: border-box; width: 100%; padding-top: 44px !important; padding-bottom: 44px !important; }
+  #servicios .nk-svc-lista { font-size: 15px !important; line-height: 1.5; } #servicios .nk-svc-idea { font-size: 16px; } #servicios .nk-svc-logro { padding-top: 14px !important; font-size: 15px !important; line-height: 1.5; letter-spacing: -.01em; }
+  .nk-svc .nk-carrusel-riel > article:not(:last-child)::after { top: 144px; } .nk-svc .nk-carrusel-riel > article:not(:last-child)::before { top: 141px; }
+}
+@media (max-width: 760px) {
+  #servicios { --esc: clamp(76px, calc(var(--alto) - 628px), 128px); } /* la animación cede el alto del botón */
+  .nk-svc-lado { display: none; } .nk-root .nk-svc-ver-cel { --m: 6px; --caja: 36px; display: inline-flex !important; width: 100%; min-height: 50px; margin-bottom: 8px; padding-left: 18px; font-size: 17px; }
+}
+
+/* Cómo trabajamos en celular: mapa animado en lugar de las tarjetas */
+.nk-mapa { display: none; }
+@media (max-width: 760px) {
+  #como-trabajamos .nk-carrusel { display: none; }
+  .nk-mapa { display: flex; flex-direction: column; gap: 12px; width: 100%; max-width: 480px; margin: 0 auto; }
+  .nk-mapa video { display: block; box-sizing: border-box; width: 100%; height: auto; aspect-ratio: 4 / 5; background: #111418; border: 1px solid #2e333b; border-radius: 8px; }
+  .nk-mapa-ctl { display: grid; grid-template-columns: repeat(5, 1fr) 1.9fr; gap: 6px; }
+  .nk-mapa-ctl button { min-height: 46px; padding: 0; display: flex; align-items: center; justify-content: center; border: 1px solid #3a4049; border-radius: 8px; background: #1a1d22; color: #d3d7dd; font: 600 17px 'Space Grotesk', Arial, sans-serif; cursor: pointer; transition: background-color .2s ease, color .2s ease; }
+  .nk-mapa-ctl [aria-current] { background: #c6f432; border-color: #c6f432; color: #111418; }
+  .nk-mapa-ctl .nk-mapa-pausa { background: none; }
+  .nk-mapa-ctl .nk-mapa-voz { gap: 6px; background: none; border-color: #c6f432; color: #c6f432; font-size: 16px; }
+  .nk-mapa-voz .on, .nk-mapa-voz[aria-pressed="true"] .off { display: none; }
+  .nk-mapa-voz[aria-pressed="true"] .on { display: inline; }
+}

@@ -59,6 +59,8 @@ Entender qué hacemos → reconocer su problema → ver cómo lo resolvemos → 
 
 ### 3. Lo que hacemos (servicios)
 
+- **Desde la v1.17:** botón "Ver el flujo completo" (a la derecha del título en computador, debajo de las pestañas en celular), que abre la página `como-funciona/`. En computador la sección es más compacta y cabe en una pantalla desde unos 840 px de alto.
+
 - **Etiqueta:** `/lo_que_hacemos` (antes `/servicios`, cambiada el 2026-10-19). Ancla `#servicios` y enlace del menú "Servicios", sin cambios.
 - **Título:** "Te ayudamos en tres frentes: datos, automatización e IA." (antes "Tres líneas. Un solo sistema.", que no decía de entrada qué ofrecemos).
 - **Subtítulo:** "Contrátalos por separado o juntos: tus datos alimentan las automatizaciones y la IA trabaja sobre ambos."
@@ -102,6 +104,8 @@ Etiqueta de la sección: `/qué_puedes_lograr` (antes `/ejemplos` y luego `/solu
 
 ### 5. Cómo trabajamos
 
+- **Desde la v1.17, en celular (hasta 760 px):** una animación reemplaza las cuatro tarjetas, con los mismos textos. Es el video "Fábrica de procesos", con voz opcional. En computador y tablet siguen las tarjetas.
+
 Sección clara (blanco hueso). Cuatro tarjetas con número grande, ícono, un riel que las une y lo que el cliente **recibe** en cada paso. El paso 04 va en grafito con el número en lima.
 
 1. **Diagnóstico:** entendemos tu negocio, tus procesos y tus datos. *Recibes:* un mapa de tus procesos y fuentes de datos, con las oportunidades priorizadas.
@@ -138,8 +142,9 @@ Tarjetas:
 
 ### 8. Cierre
 
-- **Etiqueta:** "> siguiente_paso" tipo terminal, con cursor, en un recuadro gris superficie.
-- **Título:** ¿Hablamos de tus datos? ("datos" resaltado en lima).
+- **Etiqueta:** ninguna desde la v1.17 (antes "> siguiente_paso").
+- **Título (v1.17, computador y celular):** ¿Qué te quita más tiempo hoy? ("tiempo" resaltado en lima; antes "¿Hablamos de tus datos?", que solo hablaba de un servicio).
+- **Texto:** Cuéntanos cómo lo haces ahora y te decimos por dónde conviene empezar: datos, automatización o IA.
 - **Botón:** Agenda una reunión.
 - **Contacto directo:** "o escríbenos: nniklab@outlook.com · +593 99 578 4113".
 - **Fondo:** grafito liso (desde la v1.3; antes gris superficie, igual que Nosotros) con fondo animado: flujos de datos que convergen hacia el centro, ondas cuadradas lima que salen del botón y un halo suave. Se descartó la foto de espacio oscuro en el diseño (2026-10-17).

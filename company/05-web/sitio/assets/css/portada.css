@@ -62,3 +62,11 @@
   .r3-txt { min-height: 42px; padding: 5px 10px; line-height: 1.25; }
   .r3-corta .r3-in { display: none; } /* teléfonos bajos: quedan el núcleo y el resultado */
 }
+
+/* Pausa de la portada en computador: solo el ícono, tenue y en la esquina inferior derecha. */
+@media (min-width: 861px) {
+  .po .po-pausa:not([hidden]) { inset: auto 12px 8px auto; border: 0; background: none; color: #7d8590; transition: color .2s ease; }
+  .po .po-pausa.nk-barre::before { display: none; } .po .po-pausa svg { width: 14px; height: 14px; }
+  .po .po-pausa:focus-visible { color: #f4f4f2; outline: 2px solid #c6f432; outline-offset: -6px; }
+}
+@media (min-width: 861px) and (hover: hover) { .po .po-pausa:hover, .po .po-pausa:hover > * { color: #f4f4f2 !important; } }
